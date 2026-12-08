@@ -1,0 +1,53 @@
+name: Build Horror Villa 3D APK
+on:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Dark Reaper App Icon
+        run: |
+          python3 - << 'PY'
+          import os, struct, zlib
+          os.makedirs("app/src/main/res/mipmap-xxxhdpi", exist_ok=True)
+          W = H = 192
+          pix = bytearray([10, 12, 16] * (W * H))
+          def dot(cx, cy, r, col):
+              r2 = r * r
+              for y in range(max(0, int(cy - r - 1)), min(H, int(cy + r + 2))):
+                  for x in range(max(0, int(cx - r - 1)), min(W, int(cx + r + 2))):
+                      if (x - cx)**2 + (y - cy)**2 <= r2:
+                          i = (y * W + x) * 3
+                          pix[i], pix[i+1], pix[i+2] = col
+          dot(96, 96, 62, (38, 40, 46))
+          dot(74, 92, 9, (255, 255, 255))
+          dot(118, 92, 9, (255, 255, 255))
+          raw = b"".join(b"\x00" + bytes(pix[y*W*3:(y+1)*W*3]) for y in range(H))
+          def chunk(tag, data):
+              return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff)
+          png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", W, H, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b"")
+          open("app/src/main/res/mipmap-xxxhdpi/ic_launcher.png", "wb").write(png)
+          PY
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Generate Keystore
+        run: keytool -genkeypair -v -keystore app/release.jks -alias horrorvilla -keyalg RSA -keysize 2048 -validity 10000 -storepass horrorpass -keypass horrorpass -dname "CN=HorrorVilla,O=Game,C=IN"
+      - name: Build Release APK
+        run: gradle assembleRelease --no-daemon
+      - name: Publish Release APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0-horror
+          name: "Horror Villa 3D v1.0 (Landscape Multiplayer)"
+          files: app/build/outputs/apk/release/app-release.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
