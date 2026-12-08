@@ -3,90 +3,76 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>HORROR VILLA 3D — Online Escape</title>
+<title>HORROR VILLA 3D — Realistic Mansion Showcase</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;touch-action:none}
-html,body{width:100%;height:100%;overflow:hidden;background:#050608;font-family:system-ui,-apple-system,sans-serif;color:#f8fafc}
+html,body{width:100%;height:100%;overflow:hidden;background:#1e293b;font-family:system-ui,-apple-system,sans-serif;color:#f8fafc}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
-#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 48%,rgba(0,0,0,0.88) 100%);transition:box-shadow .2s}
-#dangerFx{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 90px rgba(220,38,38,0);transition:box-shadow .15s}
 
-/* Lobby Overlay */
-#lobby{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 25%,#18181b 0%,#050608 85%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
-.title{font-size:30px;font-weight:900;letter-spacing:3px;color:#ef4444;text-shadow:0 0 24px rgba(239,68,68,.55)}
-.sub{font-size:12px;color:#94a3b8;letter-spacing:1.5px;margin:4px 0 18px;text-transform:uppercase}
-.card{width:100%;max-width:410px;background:rgba(15,23,42,.82);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;backdrop-filter:blur(10px)}
+/* Clean Entry Screen */
+#lobby{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 25%,rgba(30,41,59,.88) 0%,rgba(9,13,22,.96) 85%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;backdrop-filter:blur(6px)}
+.title{font-size:28px;font-weight:900;letter-spacing:2.5px;color:#f8fafc;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.sub{font-size:11px;color:#cbd5e1;letter-spacing:1.4px;margin:5px 0 16px;text-transform:uppercase}
+.card{width:100%;max-width:410px;background:rgba(15,23,42,.88);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px}
 .row{display:flex;gap:8px;margin-bottom:10px}
-input{flex:1;background:#090d16;border:1px solid #334155;color:#fff;padding:11px 12px;border-radius:10px;font-size:14px;font-weight:700;outline:none}
-input::placeholder{color:#64748b}
-.btn{border:none;border-radius:10px;padding:12px 16px;font-weight:800;font-size:13px;cursor:pointer;letter-spacing:.5px}
-.btn-red{background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;width:100%;box-shadow:0 6px 20px rgba(220,38,38,.35)}
+input{flex:1;background:#090d16;border:1px solid #334155;color:#fff;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700;outline:none}
+.btn{border:none;border-radius:10px;padding:12px 16px;font-weight:800;font-size:13px;cursor:pointer;letter-spacing:.4px}
+.btn-main{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;width:100%;box-shadow:0 6px 20px rgba(37,99,235,.4)}
 .btn-dark{background:#1e293b;color:#e2e8f0;border:1px solid #334155}
 .btn:active{transform:scale(.97)}
 
-/* In-Game HUD */
+/* HUD */
 #hud{position:fixed;inset:0;z-index:20;pointer-events:none;display:none}
 .top-left{position:absolute;top:12px;left:14px;display:flex;flex-direction:column;gap:6px}
-.pill{background:rgba(9,13,22,.78);border:1px solid rgba(255,255,255,.14);padding:6px 11px;border-radius:10px;font-size:11px;font-weight:800;backdrop-filter:blur(6px)}
-.stamina-wrap{width:130px;height:6px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin-top:4px}
-#stamBar{height:100%;width:100%;background:#22c55e;transition:width .1s}
+.pill{background:rgba(15,23,42,.82);border:1px solid rgba(255,255,255,.18);padding:6px 11px;border-radius:10px;font-size:11px;font-weight:800;backdrop-filter:blur(6px)}
 
 .top-right{position:absolute;top:12px;right:14px;display:flex;gap:6px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
-.fl-btn{background:rgba(15,23,42,.85);color:#e2e8f0;border:1px solid rgba(255,255,255,.18);padding:6px 9px;border-radius:8px;font-size:11px;font-weight:800}
-.fl-btn.act{background:#dc2626;border-color:#f87171;color:#fff}
+.fl-btn{background:rgba(15,23,42,.86);color:#e2e8f0;border:1px solid rgba(255,255,255,.2);padding:6px 10px;border-radius:8px;font-size:11px;font-weight:800}
+.fl-btn.act{background:#2563eb;border-color:#60a5fa;color:#fff}
 
 /* Touch Controls */
-#joyZone{position:absolute;left:16px;bottom:16px;width:130px;height:130px;pointer-events:auto}
-#joyBase{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.2)}
-#joyKnob{position:absolute;left:43px;top:43px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.35);border:1.5px solid #fff}
+#joyZone{position:absolute;left:18px;bottom:18px;width:132px;height:132px;pointer-events:auto}
+#joyBase{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3)}
+#joyKnob{position:absolute;left:44px;top:44px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff}
 
 #lookZone{position:absolute;right:0;top:52px;bottom:0;width:58%;pointer-events:auto}
 .act-pad{position:absolute;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:auto;z-index:25}
 .act-row{display:flex;gap:10px}
-.c-btn{width:54px;height:54px;border-radius:50%;background:rgba(15,23,42,.82);border:1.5px solid rgba(255,255,255,.26);color:#fff;font-size:18px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.c-btn span{font-size:9px;margin-top:1px;color:#cbd5e1}
-.c-btn.on{background:rgba(234,179,8,.28);border-color:#facc15;color:#fef08a}
+.c-btn{width:54px;height:54px;border-radius:50%;background:rgba(15,23,42,.84);border:1.5px solid rgba(255,255,255,.3);color:#fff;font-size:17px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.c-btn span{font-size:9px;margin-top:1px;color:#e2e8f0}
+.c-btn.on{background:rgba(37,99,235,.45);border-color:#60a5fa;color:#fff}
 
-#toast{position:absolute;top:56px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.92);border:1px solid rgba(255,255,255,.2);padding:8px 16px;border-radius:99px;font-size:12px;font-weight:800;display:none;white-space:nowrap}
-#endScreen{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#toast{position:absolute;top:56px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.92);border:1px solid rgba(255,255,255,.24);padding:8px 16px;border-radius:99px;font-size:12px;font-weight:800;display:none;white-space:nowrap}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="vignette"></div>
-<div id="dangerFx"></div>
 
-<!-- LOBBY -->
 <div id="lobby">
-  <div class="title">HORROR VILLA 3D</div>
-  <div class="sub">3 Floors + 2 Underground • Online Co-Op Escape</div>
+  <div class="title">GRAND VILLA 3D</div>
+  <div class="sub">3 Floors + 2 Underground • Full Daylight &amp; Interior Inspection</div>
   <div class="card">
     <div class="row">
-      <input id="pName" maxlength="14" placeholder="Your Name (e.g. Abhay)" value="Player 1">
+      <input id="pName" maxlength="14" placeholder="Your Name" value="Abhay">
     </div>
-    <button id="btnSolo" class="btn btn-red" style="margin-bottom:10px">▶ PLAY NOW (HOST ONLINE ROOM)</button>
+    <button id="btnSolo" class="btn btn-main" style="margin-bottom:10px">▶ ENTER VILLA (ALL LIGHTS ON)</button>
     <div class="row" style="margin-bottom:0">
-      <input id="roomIn" maxlength="6" placeholder="Room Code (e.g. A7K2)" style="text-transform:uppercase">
-      <button id="btnJoin" class="btn btn-dark">JOIN CO-OP</button>
+      <input id="roomIn" maxlength="6" placeholder="Co-Op Room Code" style="text-transform:uppercase">
+      <button id="btnJoin" class="btn btn-dark">JOIN ROOM</button>
     </div>
-    <div style="margin-top:12px;font-size:11px;color:#94a3b8;line-height:1.45">
-      Collect <b>4 Relics/Keys</b> across <b>UG-2 Garage, UG-1 20ft Pool, 1st/2nd Floor &amp; 3rd Floor Prayer Room</b>, then escape through the Main Courtyard Gate!
+    <div style="margin-top:12px;font-size:11px;color:#cbd5e1;line-height:1.45">
+      • <b>Ghost Disabled</b> • <b>All Lights ON</b><br>
+      • Walk freely through all rooms or tap top-right floor buttons to inspect <b>3F Terrace, 2F Rooms, 1F Hall, UG-1 20ft Pool &amp; UG-2 Vintage Garage</b>.
     </div>
   </div>
 </div>
 
-<!-- HUD -->
 <div id="hud">
   <div class="top-left">
-    <div class="pill" id="floorLbl">📍 FIRST FLOOR — GRAND HALL</div>
-    <div class="pill" id="questLbl">🗝️ Keys: 0/4 • Room: <span id="roomTag">LOCAL</span> (<span id="pCount">1</span>P)</div>
-    <div class="pill" style="padding:5px 10px">
-      <div style="font-size:10px;color:#cbd5e1">⚡ STAMINA</div>
-      <div class="stamina-wrap"><div id="stamBar"></div></div>
-    </div>
+    <div class="pill" id="floorLbl">📍 FIRST FLOOR — GRAND HALL &amp; COURTYARD</div>
+    <div class="pill" id="roomHud">☀️ Full Lights ON • Room: <span id="roomTag">SOLO</span> (<span id="pCount">1</span>P)</div>
   </div>
 
-  <!-- Quick Floor Elevator / Teleport HUD so you can inspect & test all 5 blueprint levels anytime -->
   <div class="top-right" id="floorBtns">
     <button class="fl-btn" data-fl="3">3F Terrace</button>
     <button class="fl-btn" data-fl="2">2F Rooms</button>
@@ -101,8 +87,8 @@ input::placeholder{color:#64748b}
 
   <div class="act-pad">
     <div class="act-row">
-      <button class="c-btn" id="btnGrab">✋<span>USE</span></button>
-      <button class="c-btn on" id="btnLight">🔦<span>LIGHT</span></button>
+      <button class="c-btn" id="btnJump">⬆️<span>JUMP</span></button>
+      <button class="c-btn on" id="btnLight">☀️<span>TORCH</span></button>
     </div>
     <div class="act-row">
       <button class="c-btn" id="btnCrouch">🧎<span>CROUCH</span></button>
@@ -111,66 +97,121 @@ input::placeholder{color:#64748b}
   </div>
 </div>
 
-<div id="endScreen">
-  <h1 id="endTitle" style="font-size:32px;font-weight:900;color:#ef4444;margin-bottom:8px">YOU DIED</h1>
-  <p id="endSub" style="color:#cbd5e1;font-size:14px;max-width:340px;margin-bottom:20px">The Hooded Reaper caught you in the dark.</p>
-  <button class="btn btn-red" style="max-width:220px" onclick="location.reload()">↻ PLAY AGAIN</button>
-</div>
-
 <script type="module">
 import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 
-// --- PROCEDURAL PBR TEXTURES (Cracked Gothic Stone, Wet Marble, Pool Tiles, Rust) ---
-function makeTex(type) {
-  const cv = document.createElement('canvas');
-  cv.width = cv.height = 256;
-  const ctx = cv.getContext('2d');
+// --- HIGH-RES 512x512 PROCEDURAL PBR TEXTURES (ALBEDO + BUMP + ROUGHNESS) ---
+function createPBRSet(type, repeatX = 4, repeatY = 4) {
+  const cCol = document.createElement('canvas');
+  const cBump = document.createElement('canvas');
+  cCol.width = cCol.height = cBump.width = cBump.height = 512;
+  const ctx = cCol.getContext('2d');
+  const btx = cBump.getContext('2d');
+
   if (type === 'stone') {
-    ctx.fillStyle = '#26282c'; ctx.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 1800; i++) {
-      const v = 25 + Math.random() * 35;
-      ctx.fillStyle = `rgb(${v},${v},${v+3})`;
-      ctx.fillRect(Math.random()*256, Math.random()*256, 3, 3);
-    }
-    ctx.strokeStyle = '#121316'; ctx.lineWidth = 2;
-    for (let y = 0; y < 256; y += 32) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke();
-      const off = (y / 32) % 2 ? 32 : 0;
-      for (let x = off; x < 256; x += 64) {
-        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 32); ctx.stroke();
+    ctx.fillStyle = '#57534e'; ctx.fillRect(0, 0, 512, 512);
+    btx.fillStyle = '#909090'; btx.fillRect(0, 0, 512, 512);
+    // Detailed weathered stone blocks
+    for (let row = 0; row < 8; row++) {
+      const y = row * 64;
+      const off = (row % 2) * 64;
+      for (let col = -1; col < 5; col++) {
+        const x = col * 128 + off;
+        const shade = 74 + Math.floor(Math.random() * 26);
+        ctx.fillStyle = `rgb(${shade+4},${shade+2},${shade-2})`;
+        ctx.fillRect(x + 3, y + 3, 122, 58);
+        btx.fillStyle = `rgb(${150 + Math.floor(Math.random()*40)},150,150)`;
+        btx.fillRect(x + 3, y + 3, 122, 58);
+        // Mortar lines
+        ctx.strokeStyle = '#292524'; ctx.lineWidth = 4;
+        ctx.strokeRect(x + 1, y + 1, 126, 62);
+        btx.strokeStyle = '#202020'; btx.lineWidth = 5;
+        btx.strokeRect(x + 1, y + 1, 126, 62);
       }
     }
-  } else if (type === 'floor') {
-    ctx.fillStyle = '#1b1918'; ctx.fillRect(0, 0, 256, 256);
-    for (let y = 0; y < 256; y += 64) {
-      for (let x = 0; x < 256; x += 64) {
-        ctx.fillStyle = ((x + y) / 64) % 2 ? '#221f1d' : '#171514';
-        ctx.fillRect(x, y, 64, 64);
+    // Fine grain & moss speckles
+    for (let i = 0; i < 6500; i++) {
+      const px = Math.random() * 512, py = Math.random() * 512;
+      ctx.fillStyle = Math.random() > 0.85 ? 'rgba(63,98,18,0.16)' : 'rgba(255,255,255,0.04)';
+      ctx.fillRect(px, py, 3, 3);
+      btx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+      btx.fillRect(px, py, 2, 2);
+    }
+  } else if (type === 'marble') {
+    ctx.fillStyle = '#e7e5e4'; ctx.fillRect(0, 0, 512, 512);
+    btx.fillStyle = '#dcdcdc'; btx.fillRect(0, 0, 512, 512);
+    for (let y = 0; y < 512; y += 128) {
+      for (let x = 0; x < 512; x += 128) {
+        const dark = ((x + y) / 128) % 2 === 1;
+        ctx.fillStyle = dark ? '#334155' : '#f1f5f9';
+        ctx.fillRect(x + 2, y + 2, 124, 124);
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, 128, 128);
+        btx.strokeStyle = '#707070'; btx.lineWidth = 3;
+        btx.strokeRect(x, y, 128, 128);
       }
     }
-    for (let i = 0; i < 900; i++) {
-      ctx.fillStyle = 'rgba(255,255,255,0.03)';
-      ctx.fillRect(Math.random()*256, Math.random()*256, 8, 2);
+    // Subtle marble veins
+    ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 1.5;
+    for (let v = 0; v < 24; v++) {
+      ctx.beginPath();
+      ctx.moveTo(Math.random() * 512, Math.random() * 512);
+      ctx.bezierCurveTo(Math.random()*512, Math.random()*512, Math.random()*512, Math.random()*512, Math.random()*512, Math.random()*512);
+      ctx.stroke();
+    }
+  } else if (type === 'wood') {
+    ctx.fillStyle = '#78350f'; ctx.fillRect(0, 0, 512, 512);
+    btx.fillStyle = '#888888'; btx.fillRect(0, 0, 512, 512);
+    for (let y = 0; y < 512; y += 32) {
+      const tone = 92 + Math.floor(Math.random() * 24);
+      ctx.fillStyle = `rgb(${tone+25},${Math.floor(tone*0.58)},${Math.floor(tone*0.26)})`;
+      ctx.fillRect(0, y + 1, 512, 30);
+      ctx.fillStyle = '#451a03'; ctx.fillRect(0, y, 512, 2);
+      btx.fillStyle = '#303030'; btx.fillRect(0, y, 512, 2);
+    }
+    for (let i = 0; i < 2400; i++) {
+      ctx.fillStyle = 'rgba(0,0,0,0.07)';
+      ctx.fillRect(Math.random() * 512, Math.random() * 512, 28, 1);
     }
   } else if (type === 'pool') {
-    ctx.fillStyle = '#0d3b3e'; ctx.fillRect(0, 0, 256, 256);
-    ctx.strokeStyle = '#164e52'; ctx.lineWidth = 2;
-    for (let i = 0; i < 256; i += 16) {
-      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 256); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(256, i); ctx.stroke();
+    ctx.fillStyle = '#0ea5e9'; ctx.fillRect(0, 0, 512, 512);
+    btx.fillStyle = '#a0a0a0'; btx.fillRect(0, 0, 512, 512);
+    for (let y = 0; y < 512; y += 32) {
+      for (let x = 0; x < 512; x += 32) {
+        ctx.fillStyle = (x + y) % 64 === 0 ? '#0284c7' : '#38bdf8';
+        ctx.fillRect(x + 2, y + 2, 28, 28);
+        btx.strokeStyle = '#404040'; btx.lineWidth = 2;
+        btx.strokeRect(x, y, 32, 32);
+      }
+    }
+  } else if (type === 'courtyard') {
+    ctx.fillStyle = '#365314'; ctx.fillRect(0, 0, 512, 512);
+    btx.fillStyle = '#808080'; btx.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 9000; i++) {
+      ctx.fillStyle = Math.random() > 0.5 ? '#3f6212' : '#4d7c0f';
+      ctx.fillRect(Math.random() * 512, Math.random() * 512, 4, 4);
+      btx.fillStyle = Math.random() > 0.5 ? '#a5a5a5' : '#656565';
+      btx.fillRect(Math.random() * 512, Math.random() * 512, 3, 3);
     }
   }
-  const t = new THREE.CanvasTexture(cv);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(4, 4);
-  return t;
+
+  const map = new THREE.CanvasTexture(cCol);
+  const bumpMap = new THREE.CanvasTexture(cBump);
+  map.colorSpace = THREE.SRGBColorSpace;
+  [map, bumpMap].forEach(t => {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(repeatX, repeatY);
+  });
+  return { map, bumpMap };
 }
 
-const stoneTex = makeTex('stone');
-const floorTex = makeTex('floor');
-const poolTex = makeTex('pool');
+const stonePBR = createPBRSet('stone', 5, 3);
+const marblePBR = createPBRSet('marble', 6, 6);
+const woodPBR = createPBRSet('wood', 4, 4);
+const poolPBR = createPBRSet('pool', 6, 4);
+const yardPBR = createPBRSet('courtyard', 12, 12);
 
-// --- SCENE & RENDERER ---
+// --- RENDERER & BRIGHT ARCHITECTURAL SCENE ---
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -178,55 +219,80 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.15;
+renderer.toneMappingExposure = 1.2;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x06080c);
-scene.fog = new THREE.FogExp2(0x06080c, 0.038);
+scene.background = new THREE.Color(0x93c5fd); // Crisp daylight sky blue
+scene.fog = new THREE.FogExp2(0xbfdbfe, 0.0045); // Very light distant horizon haze
 
-const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.15, 110);
+const camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.15, 160);
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-// Moonlight + Subtle Ambient
-const hemiLight = new THREE.HemisphereLight(0x334155, 0x090a0f, 0.42);
+// FULL DAYLIGHT + INTERIOR CHANDELIER LIGHTING (ALL LIGHTS ON!)
+const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x78716c, 1.35);
 scene.add(hemiLight);
-const moonLight = new THREE.DirectionalLight(0x64748b, 0.55);
-moonLight.position.set(18, 38, 22);
-scene.add(moonLight);
 
-// Player Flashlight
-const flashLight = new THREE.SpotLight(0xfffbeb, 4.8, 28, Math.PI / 5.2, 0.45, 1.3);
-flashLight.castShadow = true;
-flashLight.shadow.mapSize.set(512, 512);
-const flashTarget = new THREE.Object3D();
-scene.add(flashLight, flashTarget);
-flashLight.target = flashTarget;
+const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.85);
+sunLight.position.set(24, 46, 28);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(1024, 1024);
+sunLight.shadow.camera.near = 5;
+sunLight.shadow.camera.far = 110;
+const dCam = 32;
+sunLight.shadow.camera.left = -dCam;
+sunLight.shadow.camera.right = dCam;
+sunLight.shadow.camera.top = dCam;
+sunLight.shadow.camera.bottom = -dCam;
+scene.add(sunLight);
 
-// --- MATERIALS ---
-const matWall = new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.88, metalness: 0.08 });
-const matFloor = new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.55, metalness: 0.2 });
-const matWood = new THREE.MeshStandardMaterial({ color: 0x3b2314, roughness: 0.75 });
-const matWater = new THREE.MeshStandardMaterial({ map: poolTex, color: 0x115e59, roughness: 0.15, metalness: 0.4, transparent: true, opacity: 0.88 });
-const matCar1 = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.3, metalness: 0.75 });
-const matCar2 = new THREE.MeshStandardMaterial({ color: 0x451a1a, roughness: 0.35, metalness: 0.7 });
+// Extra Torch Light (optional boost)
+const torchLight = new THREE.SpotLight(0xffffff, 1.8, 30, Math.PI / 4.5, 0.5, 1.0);
+const torchTarget = new THREE.Object3D();
+scene.add(torchLight, torchTarget);
+torchLight.target = torchTarget;
 
-// Floor Y Heights matching your 5-level architecture:
-// UG-2 Garage: Y = -8 | UG-1 Swimming Pool: Y = -4 | 1F Grand Hall: Y = 0 | 2F Rooms: Y = 4.2 | 3F Terrace: Y = 8.4
+function addRoomLight(x, y, z, color = 0xffedd5, intensity = 2.4, dist = 18) {
+  const pl = new THREE.PointLight(color, intensity, dist, 1.4);
+  pl.position.set(x, y, z);
+  scene.add(pl);
+  // Visible warm chandelier/lamp bulb globe
+  const bulb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.18, 10, 10),
+    new THREE.MeshBasicMaterial({ color })
+  );
+  bulb.position.set(x, y + 0.15, z);
+  scene.add(bulb);
+  return pl;
+}
+
+// --- PBR MATERIALS ---
+const matStone = new THREE.MeshStandardMaterial({ map: stonePBR.map, bumpMap: stonePBR.bumpMap, bumpScale: 0.04, roughness: 0.78, metalness: 0.08 });
+const matTrim = new THREE.MeshStandardMaterial({ color: 0xd6d3d1, roughness: 0.6, metalness: 0.12 });
+const matMarble = new THREE.MeshStandardMaterial({ map: marblePBR.map, bumpMap: marblePBR.bumpMap, bumpScale: 0.015, roughness: 0.25, metalness: 0.18 });
+const matWood = new THREE.MeshStandardMaterial({ map: woodPBR.map, bumpMap: woodPBR.bumpMap, bumpScale: 0.03, roughness: 0.55, metalness: 0.1 });
+const matYard = new THREE.MeshStandardMaterial({ map: yardPBR.map, bumpMap: yardPBR.bumpMap, bumpScale: 0.05, roughness: 0.9 });
+const matPath = new THREE.MeshStandardMaterial({ color: 0x9ca3af, bumpMap: stonePBR.bumpMap, bumpScale: 0.03, roughness: 0.72 });
+const matPoolTile = new THREE.MeshStandardMaterial({ map: poolPBR.map, bumpMap: poolPBR.bumpMap, bumpScale: 0.02, roughness: 0.22, metalness: 0.15 });
+const matWater = new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.08, metalness: 0.35, transparent: true, opacity: 0.76 });
+const matCarpet = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.88 });
+const matFabric = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.85 });
+const matGold = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.28, metalness: 0.85 });
+const matGlass = new THREE.MeshStandardMaterial({ color: 0xbae6fd, roughness: 0.1, metalness: 0.2, transparent: true, opacity: 0.45 });
+
 const FLOOR_Y = { '-2': -8, '-1': -4, '1': 0, '2': 4.2, '3': 8.4 };
 const FLOOR_NAMES = {
-  '-2': '📍 UG-2 — CAR GARAGE (2 VINTAGE CARS)',
+  '-2': '📍 UG-2 — VINTAGE CAR GARAGE (2 CARS)',
   '-1': '📍 UG-1 — SWIMMING POOL (20 FT DEEP)',
-  '1': '📍 FIRST FLOOR — GRAND HALL & COURTYARD',
-  '2': '📍 SECOND FLOOR — LOBBY, BEDROOM & STUDY',
+  '1': '📍 FIRST FLOOR — GRAND HALL, LIVING, DINING & KITCHEN',
+  '2': '📍 SECOND FLOOR — LOBBY, BEDROOM, BATH, STUDY & BALCONY',
   '3': '📍 THIRD FLOOR — TERRACE & PRAYER ROOM'
 };
 
-const colliders = []; // {minX, maxX, minZ, maxZ, yMin, yMax, crouchPass}
-
+const colliders = [];
 function addBox(w, h, d, x, y, z, mat, solid = true, crouchPass = false) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
   m.position.set(x, y, z);
@@ -235,8 +301,8 @@ function addBox(w, h, d, x, y, z, mat, solid = true, crouchPass = false) {
   scene.add(m);
   if (solid) {
     colliders.push({
-      minX: x - w / 2 - 0.35, maxX: x + w / 2 + 0.35,
-      minZ: z - d / 2 - 0.35, maxZ: z + d / 2 + 0.35,
+      minX: x - w / 2 - 0.34, maxX: x + w / 2 + 0.34,
+      minZ: z - d / 2 - 0.34, maxZ: z + d / 2 + 0.34,
       yMin: y - h / 2, yMax: y + h / 2,
       crouchPass
     });
@@ -244,189 +310,234 @@ function addBox(w, h, d, x, y, z, mat, solid = true, crouchPass = false) {
   return m;
 }
 
-// --- BUILD YOUR 5-LEVEL HORROR VILLA BLUEPRINT ---
-function buildVilla() {
-  // 1. Exterior Courtyard & Main Escape Gate (Z = +12 to +26)
-  addBox(46, 0.4, 52, 0, -0.2, 6, matFloor, false);
-  // Courtyard Fountain
-  addBox(4.4, 0.7, 4.4, 0, 0.35, 16, matWall, true);
-  addBox(3.6, 0.8, 3.6, 0, 0.45, 16, matWater, false);
-  // Outer Courtyard Fence + Escape Gate at Z = 25
-  addBox(16, 3.2, 0.6, -11, 1.6, 25, matWall, true);
-  addBox(16, 3.2, 0.6, 11, 1.6, 25, matWall, true);
-  const exitGate = addBox(6, 3.2, 0.5, 0, 1.6, 25, matWood, true);
+function addPillar(r, h, x, y, z, mat = matTrim) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.08, h, 16), mat);
+  m.position.set(x, y, z);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  scene.add(m);
+  colliders.push({ minX: x - r - 0.25, maxX: x + r + 0.25, minZ: z - r - 0.25, maxZ: z + r + 0.25, yMin: y - h/2, yMax: y + h/2, crouchPass: false });
+}
 
-  // 2. FIRST FLOOR (Y = 0, Z = -10 to +10, X = -15 to +15)
-  // Front wall with Main Entrance (X = -2..2) & 2-FT SECRET ENTRANCE (X = 8..10, crouchPass = true!)
-  addBox(13, 4, 0.6, -8.5, 2, 10, matWall, true);
-  addBox(6, 4, 0.6, 5, 2, 10, matWall, true);
-  addBox(4, 1.2, 0.6, 0, 3.4, 10, matWall, true); // Main doorway header
-  addBox(2, 2.7, 0.6, 9, 2.65, 10, matWall, true, true); // 2-FT Secret Entrance (crouch under!)
-  addBox(4, 4, 0.6, 13, 2, 10, matWall, true);
-  // Side & Rear Walls + Rear Exterior Stairs to 2nd Floor (10 FT)
-  addBox(0.6, 4, 20, -15, 2, 0, matWall, true);
-  addBox(0.6, 4, 20, 15, 2, 0, matWall, true);
-  addBox(30, 4, 0.6, 0, 2, -10, matWall, true);
-  // Interior Partition Walls (Grand Hall center, Living Room left, Dining/Kitchen right)
-  addBox(0.5, 4, 13, -6, 2, 1, matWall, true);
-  addBox(0.5, 4, 13, 6, 2, 1, matWall, true);
-  addBox(9, 4, 0.5, 10.5, 2, 0, matWall, true); // Kitchen / Dining divider
-  // Grand Staircase Prop + Rear Exterior Staircase
-  for (let s = 0; s < 8; s++) {
-    addBox(3.4, 0.45, 0.8, 0, 0.25 + s * 0.5, -5 - s * 0.55, matWood, false);
-    addBox(2.2, 0.45, 0.8, 12, 0.25 + s * 0.5, -10.8 - s * 0.45, matWall, false);
+function addVintageCar(cx, baseY, cz, bodyColor) {
+  const carMat = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.22, metalness: 0.8 });
+  const tireMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.85 });
+  // Lower chassis + sculpted hood
+  addBox(2.4, 0.78, 5.2, cx, baseY + 0.65, cz, carMat, true);
+  // Cabin roof + glass windows
+  addBox(2.05, 0.75, 2.5, cx, baseY + 1.38, cz - 0.35, carMat, false);
+  addBox(2.08, 0.52, 2.2, cx, baseY + 1.36, cz - 0.35, matGlass, false);
+  // Chrome bumpers & front grille
+  addBox(2.5, 0.22, 0.25, cx, baseY + 0.45, cz + 2.65, matGold, false);
+  addBox(2.5, 0.22, 0.25, cx, baseY + 0.45, cz - 2.65, matGold, false);
+  addBox(1.1, 0.55, 0.12, cx, baseY + 0.72, cz + 2.62, matGold, false);
+  // Headlights
+  [-0.78, 0.78].forEach(ox => {
+    const hl = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10), new THREE.MeshBasicMaterial({ color: 0xfef9c3 }));
+    hl.position.set(cx + ox, baseY + 0.75, cz + 2.63);
+    scene.add(hl);
+  });
+  // 4 Wheels
+  [-1.22, 1.22].forEach(wx => {
+    [-1.65, 1.65].forEach(wz => {
+      const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.28, 16), tireMat);
+      wh.rotation.z = Math.PI / 2;
+      wh.position.set(cx + wx, baseY + 0.42, cz + wz);
+      scene.add(wh);
+    });
+  });
+}
+
+// --- BUILD FULL REALISTIC 5-LEVEL VILLA ---
+function buildRealisticVilla() {
+  // 1. COURTYARD, STONE PAVEMENT, FOUNTAIN & ORNATE FRONT GATE
+  addBox(70, 0.4, 70, 0, -0.22, 6, matYard, false);
+  addBox(8.5, 0.08, 17, 0, 0.02, 18.5, matPath, false); // Stone walkway to entrance
+  // Courtyard Fountain
+  addPillar(2.4, 0.65, 0, 0.32, 17.5, matTrim);
+  const fWater = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 0.72, 24), matWater);
+  fWater.position.set(0, 0.36, 17.5);
+  scene.add(fWater);
+  addPillar(0.45, 1.6, 0, 1.0, 17.5, matTrim);
+  // Front Boundary Wall & Pillars
+  for (let fx = -16; fx <= 16; fx += 4) {
+    if (Math.abs(fx) < 3.5) continue;
+    addBox(3.6, 1.6, 0.4, fx, 0.8, 26, matStone, true);
+    addBox(0.75, 2.3, 0.75, fx - 1.8, 1.15, 26, matTrim, true);
   }
 
-  // 3. SECOND FLOOR (Y = 4.2) — Lobby, Bedroom, Full Wrap-Around Balcony, Bathroom, Study Room
-  addBox(34, 0.35, 24, 0, 4.05, 0, matFloor, false); // Full balcony slab
-  addBox(30, 4, 0.6, 0, 6.2, 10, matWall, true); // No direct front entrance on 2nd floor!
-  addBox(0.6, 4, 20, -15, 6.2, 0, matWall, true);
-  addBox(0.6, 4, 20, 15, 6.2, 0, matWall, true);
-  addBox(30, 4, 0.6, 0, 6.2, -10, matWall, true);
-  // Interior dividers (Bedroom left, Lobby center, Bathroom + Study right)
-  addBox(0.5, 4, 13, -6, 6.2, 1, matWall, true);
-  addBox(0.5, 4, 13, 6, 6.2, 1, matWall, true);
-  addBox(9, 4, 0.5, 10.5, 6.2, 0, matWall, true);
-  // Balcony Railings
-  addBox(34, 1.1, 0.3, 0, 4.7, 11.8, matWall, true);
-  addBox(34, 1.1, 0.3, 0, 4.7, -11.8, matWall, true);
+  // 2. FIRST FLOOR (Y = 0) — GRAND HALL, LIVING ROOM, DINING, KITCHEN & 2-FT SECRET DOOR
+  addBox(30, 0.2, 20, 0, 0.02, 0, matMarble, false);
+  addBox(5.5, 0.2, 12, -17.5, 0.02, 0, matWood, false); // Left 1F Balcony
+  addBox(5.5, 1.0, 0.25, -17.5, 0.5, 6, matTrim, true);
+  addBox(5.5, 1.0, 0.25, -17.5, 0.5, -6, matTrim, true);
+  addBox(0.25, 1.0, 12, -20.1, 0.5, 0, matTrim, true);
+
+  // Front Wall with Grand Main Entrance (X=-2.2..+2.2) & 2-FT Secret Entrance (X=8..10, crouchPass=true!)
+  addBox(12.8, 4.0, 0.6, -8.6, 2.0, 10, matStone, true);
+  addBox(4.4, 1.0, 0.6, 0, 3.5, 10, matStone, true);
+  addBox(5.8, 4.0, 0.6, 5.1, 2.0, 10, matStone, true);
+  addBox(2.0, 2.65, 0.6, 9.0, 2.68, 10, matWood, true, true); // 2-FT Secret Crouch Entrance!
+  addBox(5.0, 4.0, 0.6, 12.5, 2.0, 10, matStone, true);
+  // Front Porch Columns & Entrance Steps
+  [-2.6, 2.6].forEach(px => addPillar(0.38, 4.0, px, 2.0, 11.4, matTrim));
+  addBox(6.8, 0.35, 2.4, 0, 0.18, 11.2, matTrim, false);
+
+  // Outer Side & Rear Walls (with Balcony Doorway on Left Z=-2..+2)
+  addBox(0.6, 4.0, 8.0, -15, 2.0, -6.0, matStone, true);
+  addBox(0.6, 4.0, 8.0, -15, 2.0, 6.0, matStone, true);
+  addBox(0.6, 1.1, 4.0, -15, 3.45, 0, matStone, true);
+  addBox(0.6, 4.0, 20, 15, 2.0, 0, matStone, true);
+  addBox(30, 4.0, 0.6, 0, 2.0, -10, matStone, true);
+
+  // Interior Partition Walls WITH WIDE WALKABLE DOORWAYS
+  // Left wall (X = -6) separating Grand Hall & Living Room (doorway at Z = -2..+2)
+  addBox(0.45, 4.0, 8.0, -6, 2.0, -6.0, matStone, true);
+  addBox(0.45, 4.0, 8.0, -6, 2.0, 6.0, matStone, true);
+  addBox(0.45, 1.1, 4.0, -6, 3.45, 0, matStone, true);
+  // Right wall (X = +6) separating Grand Hall from Dining (front) & Kitchen (rear)
+  addBox(0.45, 4.0, 4.5, 6, 2.0, -7.75, matStone, true);
+  addBox(0.45, 4.0, 5.0, 6, 2.0, 0, matStone, true);
+  addBox(0.45, 4.0, 4.5, 6, 2.0, 7.75, matStone, true);
+  // Divider between Dining & Kitchen (Z = 0, doorway at X = 9..12)
+  addBox(3.0, 4.0, 0.45, 7.5, 2.0, 0, matStone, true);
+  addBox(3.0, 4.0, 0.45, 13.5, 2.0, 0, matStone, true);
+
+  // 1F Furniture & Details
+  addBox(3.2, 0.04, 16, 0, 0.13, 1, matCarpet, false); // Grand Hall Red Carpet
+  for (let s = 0; s < 8; s++) {
+    addBox(3.8, 0.45, 0.75, 0, 0.25 + s * 0.48, -4.5 - s * 0.55, matWood, false); // Grand Staircase
+    addBox(2.2, 0.45, 0.75, 12.5, 0.25 + s * 0.48, -10.8 - s * 0.45, matStone, false); // Rear 10ft Stairs
+  }
+  // Living Room Sofa, Coffee Table & Fireplace
+  addBox(1.2, 0.85, 4.6, -13.2, 0.5, 0, matCarpet, true);
+  addBox(2.6, 0.85, 1.1, -10.5, 0.5, -3.2, matCarpet, true);
+  addBox(1.4, 0.48, 2.4, -10.5, 0.34, 0, matWood, true);
+  addBox(2.4, 2.2, 0.9, -10.5, 1.1, -9.2, matStone, true); // Fireplace
+  // Dining Table & 6 Chairs
+  addBox(2.4, 0.15, 5.2, 10.5, 0.88, 5.2, matWood, true);
+  addBox(0.4, 0.8, 0.4, 10.5, 0.45, 3.2, matWood, false);
+  addBox(0.4, 0.8, 0.4, 10.5, 0.45, 7.2, matWood, false);
+  [-1.6, 1.6].forEach(ox => {
+    [3.6, 5.2, 6.8].forEach(cz => addBox(0.65, 0.95, 0.65, 10.5 + ox, 0.5, cz, matWood, false));
+  });
+  // Kitchen Counters
+  addBox(8.2, 0.95, 1.3, 10.5, 0.5, -8.8, matTrim, true);
+  addBox(1.3, 0.95, 6.5, 14.0, 0.5, -5.0, matTrim, true);
+
+  // 1F Lights
+  addRoomLight(0, 3.5, 2, 0xffedd5, 3.2, 22);
+  addRoomLight(-10.5, 3.5, 0, 0xfef3c7, 2.6, 18);
+  addRoomLight(10.5, 3.5, 5, 0xffedd5, 2.5, 16);
+  addRoomLight(10.5, 3.5, -5, 0xffffff, 2.5, 16);
+
+  // 3. SECOND FLOOR (Y = 4.2) — LOBBY, BEDROOM, FULL WRAP-AROUND BALCONY, BATHROOM, STUDY
+  addBox(36, 0.35, 26, 0, 4.02, 0, matWood, false); // Full wrap-around balcony slab
+  addBox(30, 0.1, 20, 0, 4.21, 0, matMarble, false);
+  // 2F Outer Walls (No direct front entrance on 2F, open side doorway to wrap-around balcony!)
+  addBox(30, 4.0, 0.6, 0, 6.2, 10, matStone, true);
+  addBox(0.6, 4.0, 8.0, -15, 6.2, -6.0, matStone, true);
+  addBox(0.6, 4.0, 8.0, -15, 6.2, 6.0, matStone, true);
+  addBox(0.6, 4.0, 20, 15, 6.2, 0, matStone, true);
+  addBox(30, 4.0, 0.6, 0, 6.2, -10, matStone, true);
+  // Full Wrap-Around Balcony Railings
+  addBox(36, 1.05, 0.3, 0, 4.72, 12.8, matTrim, true);
+  addBox(36, 1.05, 0.3, 0, 4.72, -12.8, matTrim, true);
+  addBox(0.3, 1.05, 26, -17.8, 4.72, 0, matTrim, true);
+  addBox(0.3, 1.05, 26, 17.8, 4.72, 0, matTrim, true);
+
+  // 2F Interior Walls with Open Doorways
+  addBox(0.45, 4.0, 8.0, -6, 6.2, -6.0, matStone, true);
+  addBox(0.45, 4.0, 8.0, -6, 6.2, 6.0, matStone, true);
+  addBox(0.45, 4.0, 4.5, 6, 6.2, -7.75, matStone, true);
+  addBox(0.45, 4.0, 5.0, 6, 6.2, 0, matStone, true);
+  addBox(0.45, 4.0, 4.5, 6, 6.2, 7.75, matStone, true);
+  addBox(3.0, 4.0, 0.45, 7.5, 6.2, 0, matStone, true);
+  addBox(3.0, 4.0, 0.45, 13.5, 6.2, 0, matStone, true);
+
+  // 2F Bedroom Furniture (King Bed + Wardrobe)
+  addBox(3.2, 0.65, 3.8, -11.5, 4.55, -5.5, matWood, true);
+  addBox(2.9, 0.35, 3.5, -11.5, 4.95, -5.5, matFabric, false);
+  addBox(2.2, 2.8, 0.9, -8.2, 5.6, -9.1, matWood, true);
+  // 2F Bathroom (Bathtub + Vanity)
+  addBox(1.6, 0.85, 3.2, 13.2, 4.65, -7.5, matFabric, true);
+  addBox(2.4, 0.95, 1.0, 9.0, 4.7, -9.0, matTrim, true);
+  // 2F Study Room (Desk + Bookshelves)
+  addBox(2.6, 0.88, 1.3, 10.5, 4.65, 5.5, matWood, true);
+  addBox(0.6, 3.0, 6.0, 14.3, 5.7, 5.0, matWood, true);
+
+  addRoomLight(0, 7.7, 0, 0xffedd5, 3.0, 22);
+  addRoomLight(-10.5, 7.7, -2, 0xfef3c7, 2.5, 18);
+  addRoomLight(10.5, 7.7, 5, 0xffedd5, 2.4, 16);
+  addRoomLight(10.5, 7.7, -5, 0xffffff, 2.4, 16);
 
   // 4. THIRD FLOOR — TERRACE & PRAYER ROOM (Y = 8.4)
-  addBox(30, 0.35, 20, 0, 8.25, 0, matFloor, false);
-  addBox(30, 1.2, 0.4, 0, 9.0, 9.8, matWall, true);
-  addBox(30, 1.2, 0.4, 0, 9.0, -9.8, matWall, true);
-  addBox(0.4, 1.2, 20, -14.8, 9.0, 0, matWall, true);
-  addBox(0.4, 1.2, 20, 14.8, 9.0, 0, matWall, true);
-  // Prayer Room (Right corner of Terrace)
-  addBox(0.5, 3.8, 9, 7, 10.3, -5, matWall, true);
-  addBox(5.5, 3.8, 0.5, 12, 10.3, -0.5, matWall, true);
-  addBox(2.2, 1.1, 1.2, 11, 8.95, -7.5, matWood, true); // Prayer Altar
+  addBox(30, 0.35, 20, 0, 8.22, 0, matStone, false);
+  addBox(30, 1.15, 0.4, 0, 8.98, 9.8, matTrim, true);
+  addBox(30, 1.15, 0.4, 0, 8.98, -9.8, matTrim, true);
+  addBox(0.4, 1.15, 20, -14.8, 8.98, 0, matTrim, true);
+  addBox(0.4, 1.15, 20, 14.8, 8.98, 0, matTrim, true);
+  // Prayer Room (Right corner with wide doorway)
+  addBox(0.45, 3.8, 4.5, 7, 10.3, -7.5, matStone, true);
+  addBox(0.45, 3.8, 2.0, 7, 10.3, -1.5, matStone, true);
+  addBox(7.8, 3.8, 0.45, 10.9, 10.3, -0.5, matStone, true);
+  addBox(8.2, 0.3, 9.6, 10.9, 12.25, -5.1, matStone, false); // Prayer Room Roof
+  // Ornate Prayer Shrine Altar
+  addBox(2.4, 1.2, 1.3, 11.2, 9.0, -8.6, matWood, true);
+  addBox(1.4, 1.6, 0.5, 11.2, 10.3, -9.0, matGold, false);
+  addRoomLight(11.2, 11.4, -5.5, 0xfde047, 2.8, 16);
 
-  // 5. UNDERGROUND - 1: 20 FT DEEP SWIMMING POOL (Y = -4)
-  addBox(30, 0.35, 20, 0, -4.15, 0, matFloor, false);
-  addBox(30, 3.8, 0.6, 0, -2.1, 10, matWall, true);
-  addBox(30, 3.8, 0.6, 0, -2.1, -10, matWall, true);
-  addBox(0.6, 3.8, 20, -15, -2.1, 0, matWall, true);
-  addBox(0.6, 3.8, 20, 15, -2.1, 0, matWall, true);
-  // Sunken 20-ft Swimming Pool basin in center
-  addBox(16, 0.3, 8, 0, -3.95, 0, matWater, false);
-  addBox(16.6, 0.8, 0.4, 0, -3.6, 4.1, matWall, true);
-  addBox(16.6, 0.8, 0.4, 0, -3.6, -4.1, matWall, true);
+  // 5. UNDERGROUND - 1: 20 FT DEEP SWIMMING POOL (Y = -4.0, sunken basin to -6.4)
+  // Surrounding walkable deck around the pool
+  addBox(30, 0.35, 5.5, 0, -4.15, 7.25, matMarble, false);
+  addBox(30, 0.35, 5.5, 0, -4.15, -7.25, matMarble, false);
+  addBox(6.5, 0.35, 9.0, -11.75, -4.15, 0, matMarble, false);
+  addBox(6.5, 0.35, 9.0, 11.75, -4.15, 0, matMarble, false);
+  // Deep Sunken Pool Walls & Floor (20ft depth visual!)
+  addBox(17, 0.3, 9, 0, -6.35, 0, matPoolTile, false);
+  addBox(17, 2.4, 0.35, 0, -5.2, 4.5, matPoolTile, true);
+  addBox(17, 2.4, 0.35, 0, -5.2, -4.5, matPoolTile, true);
+  addBox(0.35, 2.4, 9, -8.5, -5.2, 0, matPoolTile, true);
+  addBox(0.35, 2.4, 9, 8.5, -5.2, 0, matPoolTile, true);
+  // Shimmering Pool Water Surface
+  addBox(16.6, 0.15, 8.6, 0, -4.22, 0, matWater, false);
+  // Pool Outer Walls & Columns
+  addBox(30, 3.8, 0.6, 0, -2.1, 10, matStone, true);
+  addBox(30, 3.8, 0.6, 0, -2.1, -10, matStone, true);
+  addBox(0.6, 3.8, 20, -15, -2.1, 0, matStone, true);
+  addBox(0.6, 3.8, 20, 15, -2.1, 0, matStone, true);
+  [-10, 10].forEach(px => [-6, 6].forEach(pz => addPillar(0.4, 3.8, px, -2.1, pz, matTrim)));
+  addRoomLight(0, -0.6, 0, 0x7dd3fc, 3.4, 24);
+  addRoomLight(-11, -0.8, 0, 0xffedd5, 2.2, 16);
+  addRoomLight(11, -0.8, 0, 0xffedd5, 2.2, 16);
 
-  // 6. UNDERGROUND - 2: CAR GARAGE WITH 2 VINTAGE CARS (Y = -8)
-  addBox(30, 0.35, 20, 0, -8.15, 0, matFloor, false);
-  addBox(30, 3.8, 0.6, 0, -6.1, 10, matWall, true);
-  addBox(30, 3.8, 0.6, 0, -6.1, -10, matWall, true);
-  addBox(0.6, 3.8, 20, -15, -6.1, 0, matWall, true);
-  addBox(0.6, 3.8, 20, 15, -6.1, 0, matWall, true);
-  addBox(1.1, 3.8, 1.1, 0, -6.1, 0, matWall, true); // Center Garage Pillar
-  // 2 Vintage Cars
-  [[-6.5, matCar1], [6.5, matCar2]].forEach(([cx, cm]) => {
-    addBox(2.6, 1.0, 5.2, cx, -7.3, -1, cm, true);
-    addBox(2.2, 0.85, 2.6, cx, -6.4, -1.4, cm, true);
-  });
-
-  return exitGate;
+  // 6. UNDERGROUND - 2: CAR GARAGE WITH 2 VINTAGE CARS (Y = -8.0)
+  addBox(30, 0.35, 20, 0, -8.15, 0, matPath, false);
+  addBox(30, 3.8, 0.6, 0, -6.1, 10, matStone, true);
+  addBox(30, 3.8, 0.6, 0, -6.1, -10, matStone, true);
+  addBox(0.6, 3.8, 20, -15, -6.1, 0, matStone, true);
+  addBox(0.6, 3.8, 20, 15, -6.1, 0, matStone, true);
+  // Garage Support Pillars
+  [0, -9, 9].forEach(px => addBox(1.1, 3.8, 1.1, px, -6.1, 0, matStone, true));
+  // 2 Detailed Vintage Classic Cars
+  addVintageCar(-4.8, -8.0, -0.5, 0x1e293b); // Midnight Navy Classic Sedan
+  addVintageCar(4.8, -8.0, -0.5, 0x7f1d1d);  // Royal Burgundy Classic Sedan
+  addRoomLight(-5, -4.6, 2, 0xffffff, 3.0, 20);
+  addRoomLight(5, -4.6, 2, 0xffffff, 3.0, 20);
 }
-const exitGateMesh = buildVilla();
+buildRealisticVilla();
 
-// --- COLLECTIBLE KEYS ACROSS YOUR BLUEPRINT ---
-const keyDefs = [
-  { id: 'garage', name: 'Vintage Garage Key', pos: [-6.5, -7.1, 3.2], color: 0xfacc15 },
-  { id: 'pool', name: '20ft Pool Valve Key', pos: [9.5, -3.1, 0], color: 0x38bdf8 },
-  { id: 'study', name: '2F Study Room Key', pos: [11, 5.1, -5], color: 0xa855f7 },
-  { id: 'prayer', name: '3F Prayer Room Relic', pos: [11, 9.8, -7.5], color: 0xf43f5e }
-];
-const keyMeshes = keyDefs.map(k => {
-  const g = new THREE.Mesh(
-    new THREE.OctahedronGeometry(0.36, 0),
-    new THREE.MeshStandardMaterial({ color: k.color, emissive: k.color, emissiveIntensity: 0.9 })
-  );
-  g.position.set(...k.pos);
-  const pl = new THREE.PointLight(k.color, 1.6, 6);
-  g.add(pl);
-  scene.add(g);
-  return { ...k, mesh: g, taken: false };
-});
-
-// --- YOUR MONSTER: HOODED SCYTHE REAPER (from your image) ---
-function buildReaperMonster() {
-  const root = new THREE.Group();
-  const cloakMat = new THREE.MeshStandardMaterial({ color: 0x3f3f46, roughness: 0.95 });
-  const darkMat = new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.9 });
-  const bladeMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.45, metalness: 0.8 });
-
-  // Tattered layered robe body
-  const body = new THREE.Mesh(new THREE.ConeGeometry(0.68, 2.25, 14), cloakMat);
-  body.position.y = 1.15;
-  root.add(body);
-
-  // Hood & dark skull head
-  const hood = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.75, 12), cloakMat);
-  hood.position.set(0, 2.35, 0.04);
-  hood.rotation.x = 0.22;
-  root.add(hood);
-
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 12), darkMat);
-  skull.position.set(0, 2.22, 0.14);
-  root.add(skull);
-
-  // Glowing White Eyes!
-  const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), eyeMat);
-  const eyeR = eyeL.clone();
-  eyeL.position.set(-0.08, 2.25, 0.35);
-  eyeR.position.set(0.08, 2.25, 0.35);
-  const eyeGlow = new THREE.PointLight(0xe2e8f0, 2.2, 7);
-  eyeGlow.position.set(0, 2.25, 0.5);
-  root.add(eyeL, eyeR, eyeGlow);
-
-  // Long Rusty Curved Scythe
-  const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.4, 8), matWood);
-  staff.position.set(0.58, 1.3, 0.25);
-  staff.rotation.z = -0.15;
-  root.add(staff);
-
-  const blade = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.045, 6, 18, Math.PI * 0.72), bladeMat);
-  blade.position.set(0.18, 2.35, 0.28);
-  blade.rotation.z = 0.4;
-  root.add(blade);
-
-  root.position.set(0, 0, -7);
-  scene.add(root);
-  return root;
-}
-const monster = buildReaperMonster();
-
-// --- SPATIAL HORROR AUDIO (Web Audio API) ---
-let actx = null;
-function beepHorror(freq, dur, type = 'sawtooth', vol = 0.12) {
-  try {
-    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
-    if (actx.state === 'suspended') actx.resume();
-    const o = actx.createOscillator();
-    const g = actx.createGain();
-    o.type = type; o.frequency.value = freq;
-    g.gain.setValueAtTime(vol, actx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
-    o.connect(g); g.connect(actx.destination);
-    o.start(); o.stop(actx.currentTime + dur);
-  } catch (_) {}
-}
-
-// --- PLAYER STATE & CONTROLS ---
+// --- PLAYER & CONTROLS ---
 const player = {
   id: 'p_' + Math.random().toString(36).slice(2, 8),
-  name: 'Player 1',
+  name: 'Abhay',
   floor: '1',
-  x: 0, y: 1.7, z: 19,
-  yaw: 0, pitch: 0,
+  x: 0, y: 1.75, z: 21,
+  vy: 0,
+  yaw: 0, pitch: -0.04,
   crouch: false,
   sprint: false,
-  lightOn: true,
-  stamina: 100,
-  alive: true,
-  escaped: false
+  torchOn: true
 };
 
 let joyX = 0, joyY = 0;
@@ -435,10 +546,10 @@ const joyKnob = document.getElementById('joyKnob');
 joyZone.addEventListener('touchmove', e => {
   const t = e.touches[0];
   const r = joyZone.getBoundingClientRect();
-  const dx = Math.max(-42, Math.min(42, t.clientX - (r.left + 65)));
-  const dy = Math.max(-42, Math.min(42, t.clientY - (r.top + 65)));
+  const dx = Math.max(-44, Math.min(44, t.clientX - (r.left + 66)));
+  const dy = Math.max(-44, Math.min(44, t.clientY - (r.top + 66)));
   joyKnob.style.transform = `translate(${dx}px,${dy}px)`;
-  joyX = dx / 42; joyY = dy / 42;
+  joyX = dx / 44; joyY = dy / 44;
 }, { passive: true });
 joyZone.addEventListener('touchend', () => {
   joyKnob.style.transform = 'translate(0,0)';
@@ -454,7 +565,7 @@ lookZone.addEventListener('touchstart', e => {
 lookZone.addEventListener('touchmove', e => {
   const t = e.touches[0];
   player.yaw -= (t.clientX - lastLookX) * 0.0055;
-  player.pitch = Math.max(-1.1, Math.min(1.1, player.pitch - (t.clientY - lastLookY) * 0.0045));
+  player.pitch = Math.max(-1.15, Math.min(1.15, player.pitch - (t.clientY - lastLookY) * 0.0045));
   lastLookX = t.clientX; lastLookY = t.clientY;
 }, { passive: true });
 
@@ -463,20 +574,22 @@ function showToast(msg) {
   el.textContent = msg;
   el.style.display = 'block';
   clearTimeout(el._t);
-  el._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+  el._t = setTimeout(() => { el.style.display = 'none'; }, 2200);
 }
 
 function switchFloor(fl) {
   player.floor = String(fl);
   const baseY = FLOOR_Y[player.floor] || 0;
-  player.y = baseY + (player.crouch ? 0.95 : 1.7);
-  player.x = 0; player.z = (fl === '1') ? 8 : 5;
+  player.y = baseY + (player.crouch ? 0.95 : 1.75);
+  player.vy = 0;
+  player.x = 0;
+  player.z = (fl === '1') ? 14 : 6.8;
+  player.yaw = 0;
   document.getElementById('floorLbl').textContent = FLOOR_NAMES[player.floor];
   document.querySelectorAll('#floorBtns .fl-btn').forEach(b => {
     b.classList.toggle('act', b.dataset.fl === player.floor);
   });
-  beepHorror(95, 0.25, 'sine', 0.15);
-  showToast('Moved to ' + FLOOR_NAMES[player.floor].replace('📍 ', ''));
+  showToast(FLOOR_NAMES[player.floor].replace('📍 ', ''));
 }
 
 document.querySelectorAll('#floorBtns .fl-btn').forEach(b => {
@@ -484,58 +597,27 @@ document.querySelectorAll('#floorBtns .fl-btn').forEach(b => {
 });
 
 document.getElementById('btnLight').onclick = function() {
-  player.lightOn = !player.lightOn;
-  flashLight.intensity = player.lightOn ? 4.8 : 0;
-  this.classList.toggle('on', player.lightOn);
-  beepHorror(620, 0.06, 'square', 0.08);
+  player.torchOn = !player.torchOn;
+  torchLight.intensity = player.torchOn ? 1.8 : 0;
+  this.classList.toggle('on', player.torchOn);
 };
 
 document.getElementById('btnCrouch').onclick = function() {
   player.crouch = !player.crouch;
   this.classList.toggle('on', player.crouch);
-  showToast(player.crouch ? '🧎 Crouched (Can enter 2ft Secret Door)' : '🧍 Standing');
+  showToast(player.crouch ? '🧎 Crouched (Can pass 2ft Secret Door)' : '🧍 Standing');
+};
+
+document.getElementById('btnJump').onclick = () => {
+  const baseY = (FLOOR_Y[player.floor] || 0) + (player.crouch ? 0.95 : 1.75);
+  if (Math.abs(player.y - baseY) < 0.08) player.vy = 5.4;
 };
 
 const btnSprint = document.getElementById('btnSprint');
 btnSprint.addEventListener('touchstart', () => { player.sprint = true; btnSprint.classList.add('on'); }, { passive: true });
 btnSprint.addEventListener('touchend', () => { player.sprint = false; btnSprint.classList.remove('on'); });
 
-document.getElementById('btnGrab').onclick = () => {
-  // Check nearby key
-  for (const k of keyMeshes) {
-    if (!k.taken && Math.hypot(player.x - k.mesh.position.x, player.z - k.mesh.position.z) < 2.6 && Math.abs((FLOOR_Y[player.floor] + 1) - k.mesh.position.y) < 2.5) {
-      k.taken = true;
-      k.mesh.visible = false;
-      beepHorror(520, 0.35, 'triangle', 0.2);
-      showToast('🗝️ Collected: ' + k.name);
-      updateQuestHud();
-      return;
-    }
-  }
-  // Check Main Courtyard Escape Gate
-  if (player.floor === '1' && Math.hypot(player.x - 0, player.z - 25) < 3.5) {
-    const got = keyMeshes.filter(k => k.taken).length;
-    if (got >= 4) {
-      player.escaped = true;
-      document.getElementById('endTitle').textContent = '🎉 ESCAPED THE VILLA!';
-      document.getElementById('endTitle').style.color = '#22c55e';
-      document.getElementById('endSub').textContent = 'You unlocked all 4 relics and survived the Hooded Reaper!';
-      document.getElementById('endScreen').style.display = 'flex';
-    } else {
-      showToast(`🔒 Gate Locked! Find ${4 - got} more relics first.`);
-    }
-    return;
-  }
-  showToast('Nothing to interact here');
-};
-
-function updateQuestHud() {
-  const got = keyMeshes.filter(k => k.taken).length;
-  document.getElementById('questLbl').innerHTML =
-    `🗝️ Relics: ${got}/4 • Room: <span id="roomTag">${roomCode || 'SOLO'}</span> (<span id="pCount">${Object.keys(remotePlayers).length + 1}</span>P)`;
-}
-
-// --- ONLINE CO-OP MULTIPLAYER SYNC (Cloudflare KV Room) ---
+// --- CO-OP MULTIPLAYER SYNC ---
 let roomCode = '';
 const remotePlayers = {};
 
@@ -543,12 +625,7 @@ function makeRemoteAvatar() {
   const g = new THREE.Group();
   const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 1.0, 4, 8), new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
   body.position.y = 0.9;
-  const beam = new THREE.SpotLight(0xbae6fd, 3.0, 18, Math.PI / 6, 0.5);
-  beam.position.set(0, 1.4, 0.2);
-  const tgt = new THREE.Object3D();
-  tgt.position.set(0, 1.2, -6);
-  g.add(body, beam, tgt);
-  beam.target = tgt;
+  g.add(body);
   scene.add(g);
   return g;
 }
@@ -556,23 +633,15 @@ function makeRemoteAvatar() {
 async function syncMultiplayer() {
   if (!roomCode) return;
   try {
-    const gotKeys = keyMeshes.filter(k => k.taken).map(k => k.id);
     const r = await fetch('/api/room?code=' + encodeURIComponent(roomCode), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        player: { id: player.id, name: player.name, floor: player.floor, x: player.x, y: player.y, z: player.z, yaw: player.yaw, lightOn: player.lightOn },
-        keys: gotKeys
+        player: { id: player.id, name: player.name, floor: player.floor, x: player.x, y: player.y, z: player.z, yaw: player.yaw }
       })
     });
     if (!r.ok) return;
     const data = await r.json();
-    // Sync shared collected keys across team
-    (data.keys || []).forEach(kid => {
-      const km = keyMeshes.find(x => x.id === kid);
-      if (km && !km.taken) { km.taken = true; km.mesh.visible = false; showToast('🤝 Teammate found ' + km.name); }
-    });
-    // Sync teammates
     const activeIds = new Set();
     Object.values(data.players || {}).forEach(rp => {
       if (!rp || rp.id === player.id) return;
@@ -586,30 +655,29 @@ async function syncMultiplayer() {
     Object.keys(remotePlayers).forEach(id => {
       if (!activeIds.has(id)) { scene.remove(remotePlayers[id]); delete remotePlayers[id]; }
     });
-    updateQuestHud();
+    document.getElementById('pCount').textContent = String(Object.keys(remotePlayers).length + 1);
   } catch (_) {}
 }
 
 function startGame(code) {
-  player.name = (document.getElementById('pName').value || 'Player 1').trim();
+  player.name = (document.getElementById('pName').value || 'Abhay').trim();
   roomCode = code;
   document.getElementById('lobby').style.display = 'none';
   document.getElementById('hud').style.display = 'block';
-  updateQuestHud();
+  document.getElementById('roomTag').textContent = roomCode || 'SOLO';
   if (roomCode) setInterval(syncMultiplayer, 450);
-  beepHorror(110, 0.6, 'sawtooth', 0.14);
 }
 
 document.getElementById('btnSolo').onclick = () => {
   const rnd = Math.random().toString(36).substring(2, 6).toUpperCase();
   startGame(rnd);
-  showToast('🟢 Room Hosted: ' + rnd + ' (Share code with friends!)');
+  showToast('☀️ All Lights ON • Room: ' + rnd);
 };
 document.getElementById('btnJoin').onclick = () => {
   const c = (document.getElementById('roomIn').value || '').trim().toUpperCase();
   if (c.length < 3) { showToast('Enter valid Room Code'); return; }
   startGame(c);
-  showToast('🔗 Joined Co-Op Room: ' + c);
+  showToast('🔗 Joined Room: ' + c);
 };
 
 // --- COLLISION & MAIN LOOP ---
@@ -617,29 +685,20 @@ function canMove(nx, nz) {
   const baseY = FLOOR_Y[player.floor] || 0;
   for (const c of colliders) {
     if (baseY + 1.5 < c.yMin || baseY + 0.2 > c.yMax) continue;
-    if (c.crouchPass && player.crouch) continue; // Allows crawling through 2-FT Secret Entrance!
+    if (c.crouchPass && player.crouch) continue;
     if (nx > c.minX && nx < c.maxX && nz > c.minZ && nz < c.maxZ) return false;
   }
   return true;
 }
 
-let prevT = performance.now(), hbTimer = 0;
+let prevT = performance.now();
 function animate(now) {
   requestAnimationFrame(animate);
   const dt = Math.min(0.05, (now - prevT) / 1000);
   prevT = now;
 
-  // Spin collectible relics
-  keyMeshes.forEach(k => { if (!k.taken) k.mesh.rotation.y += dt * 2.2; });
-
-  if (player.alive && !player.escaped && document.getElementById('hud').style.display === 'block') {
-    // Stamina & Speed
-    const isRunning = player.sprint && player.stamina > 5 && (Math.abs(joyX) + Math.abs(joyY) > 0.1);
-    if (isRunning) player.stamina = Math.max(0, player.stamina - dt * 26);
-    else player.stamina = Math.min(100, player.stamina + dt * 16);
-    document.getElementById('stamBar').style.width = player.stamina + '%';
-
-    const spd = player.crouch ? 2.4 : (isRunning ? 7.2 : 4.4);
+  if (document.getElementById('hud').style.display === 'block') {
+    const spd = player.crouch ? 2.6 : (player.sprint ? 7.6 : 4.8);
     const fwdX = -Math.sin(player.yaw), fwdZ = -Math.cos(player.yaw);
     const rightX = Math.cos(player.yaw), rightZ = -Math.sin(player.yaw);
 
@@ -648,55 +707,26 @@ function animate(now) {
     if (canMove(player.x + mx, player.z)) player.x += mx;
     if (canMove(player.x, player.z + mz)) player.z += mz;
 
-    const targetY = (FLOOR_Y[player.floor] || 0) + (player.crouch ? 0.95 : 1.7);
-    player.y += (targetY - player.y) * 0.2;
+    const standY = (FLOOR_Y[player.floor] || 0) + (player.crouch ? 0.95 : 1.75);
+    if (player.y > standY || player.vy > 0) {
+      player.vy -= 14 * dt;
+      player.y += player.vy * dt;
+      if (player.y <= standY) { player.y = standY; player.vy = 0; }
+    } else {
+      player.y += (standY - player.y) * 0.22;
+    }
 
     camera.position.set(player.x, player.y, player.z);
     camera.rotation.order = 'YXZ';
     camera.rotation.y = player.yaw;
     camera.rotation.x = player.pitch;
 
-    // Update Flashlight
-    flashLight.position.set(player.x, player.y - 0.12, player.z);
-    flashTarget.position.set(
+    torchLight.position.set(player.x, player.y - 0.1, player.z);
+    torchTarget.position.set(
       player.x - Math.sin(player.yaw) * 10,
       player.y + Math.sin(player.pitch) * 10,
       player.z - Math.cos(player.yaw) * 10
     );
-
-    // Monster AI (stays on player's floor to hunt & patrol!)
-    const mBaseY = FLOOR_Y[player.floor] || 0;
-    monster.position.y = mBaseY;
-    const dx = player.x - monster.position.x;
-    const dz = player.z - monster.position.z;
-    const dist = Math.hypot(dx, dz);
-
-    const detectRange = player.crouch ? 7.5 : (player.lightOn ? 15.5 : 10.5);
-    const mSpeed = dist < detectRange ? 3.55 : 1.7;
-    if (dist > 0.5) {
-      monster.position.x += (dx / dist) * mSpeed * dt;
-      monster.position.z += (dz / dist) * mSpeed * dt;
-      monster.rotation.y = Math.atan2(dx, dz);
-    }
-
-    // Heartbeat & Danger Vignette
-    if (dist < 11) {
-      const intensity = Math.max(0, (11 - dist) / 11);
-      document.getElementById('dangerFx').style.boxShadow = `inset 0 0 ${Math.round(40 + intensity * 90)}px rgba(220,38,38,${(intensity * 0.65).toFixed(2)})`;
-      hbTimer -= dt;
-      if (hbTimer <= 0) {
-        hbTimer = Math.max(0.28, 0.95 - intensity * 0.65);
-        beepHorror(62, 0.12, 'sine', 0.12 + intensity * 0.15);
-      }
-    } else {
-      document.getElementById('dangerFx').style.boxShadow = 'inset 0 0 0 rgba(0,0,0,0)';
-    }
-
-    if (dist < 1.15) {
-      player.alive = false;
-      beepHorror(48, 0.9, 'sawtooth', 0.3);
-      document.getElementById('endScreen').style.display = 'flex';
-    }
   }
 
   renderer.render(scene, camera);
