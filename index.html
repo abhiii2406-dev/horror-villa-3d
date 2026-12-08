@@ -3,66 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>HORROR VILLA 3D — Realistic Mansion Showcase</title>
+<title>HORROR VILLA 3D — Gothic Mansion Showcase</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;touch-action:none}
-html,body{width:100%;height:100%;overflow:hidden;background:#1e293b;font-family:system-ui,-apple-system,sans-serif;color:#f8fafc}
+html,body{width:100%;height:100%;overflow:hidden;background:#18181b;font-family:system-ui,-apple-system,sans-serif;color:#f8fafc}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
 
-/* Clean Entry Screen */
-#lobby{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 25%,rgba(30,41,59,.88) 0%,rgba(9,13,22,.96) 85%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;backdrop-filter:blur(6px)}
-.title{font-size:28px;font-weight:900;letter-spacing:2.5px;color:#f8fafc;text-shadow:0 2px 18px rgba(0,0,0,.6)}
-.sub{font-size:11px;color:#cbd5e1;letter-spacing:1.4px;margin:5px 0 16px;text-transform:uppercase}
-.card{width:100%;max-width:410px;background:rgba(15,23,42,.88);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px}
+#lobby{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 25%,rgba(39,39,42,.9) 0%,rgba(9,9,11,.97) 85%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;backdrop-filter:blur(8px)}
+.title{font-size:28px;font-weight:900;letter-spacing:2.5px;color:#f4f4f5;text-shadow:0 2px 18px rgba(0,0,0,.75)}
+.sub{font-size:11px;color:#a1a1aa;letter-spacing:1.4px;margin:5px 0 16px;text-transform:uppercase}
+.card{width:100%;max-width:410px;background:rgba(24,24,27,.9);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px}
 .row{display:flex;gap:8px;margin-bottom:10px}
-input{flex:1;background:#090d16;border:1px solid #334155;color:#fff;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700;outline:none}
+input{flex:1;background:#09090b;border:1px solid #3f3f46;color:#fff;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:700;outline:none}
 .btn{border:none;border-radius:10px;padding:12px 16px;font-weight:800;font-size:13px;cursor:pointer;letter-spacing:.4px}
-.btn-main{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;width:100%;box-shadow:0 6px 20px rgba(37,99,235,.4)}
-.btn-dark{background:#1e293b;color:#e2e8f0;border:1px solid #334155}
+.btn-main{background:linear-gradient(135deg,#e4e4e7,#a1a1aa);color:#09090b;width:100%;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.btn-dark{background:#27272a;color:#e4e4e7;border:1px solid #3f3f46}
 .btn:active{transform:scale(.97)}
 
-/* HUD */
 #hud{position:fixed;inset:0;z-index:20;pointer-events:none;display:none}
 .top-left{position:absolute;top:12px;left:14px;display:flex;flex-direction:column;gap:6px}
-.pill{background:rgba(15,23,42,.82);border:1px solid rgba(255,255,255,.18);padding:6px 11px;border-radius:10px;font-size:11px;font-weight:800;backdrop-filter:blur(6px)}
+.pill{background:rgba(18,18,21,.84);border:1px solid rgba(255,255,255,.16);padding:6px 11px;border-radius:10px;font-size:11px;font-weight:800;backdrop-filter:blur(6px)}
 
 .top-right{position:absolute;top:12px;right:14px;display:flex;gap:6px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
-.fl-btn{background:rgba(15,23,42,.86);color:#e2e8f0;border:1px solid rgba(255,255,255,.2);padding:6px 10px;border-radius:8px;font-size:11px;font-weight:800}
-.fl-btn.act{background:#2563eb;border-color:#60a5fa;color:#fff}
+.fl-btn{background:rgba(18,18,21,.88);color:#e4e4e7;border:1px solid rgba(255,255,255,.18);padding:6px 10px;border-radius:8px;font-size:11px;font-weight:800}
+.fl-btn.act{background:#f4f4f5;border-color:#fff;color:#09090b}
 
-/* Touch Controls */
 #joyZone{position:absolute;left:18px;bottom:18px;width:132px;height:132px;pointer-events:auto}
-#joyBase{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3)}
-#joyKnob{position:absolute;left:44px;top:44px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff}
+#joyBase{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.28)}
+#joyKnob{position:absolute;left:44px;top:44px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.5);border:2px solid #fff}
 
 #lookZone{position:absolute;right:0;top:52px;bottom:0;width:58%;pointer-events:auto}
 .act-pad{position:absolute;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-end;pointer-events:auto;z-index:25}
 .act-row{display:flex;gap:10px}
-.c-btn{width:54px;height:54px;border-radius:50%;background:rgba(15,23,42,.84);border:1.5px solid rgba(255,255,255,.3);color:#fff;font-size:17px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.c-btn span{font-size:9px;margin-top:1px;color:#e2e8f0}
-.c-btn.on{background:rgba(37,99,235,.45);border-color:#60a5fa;color:#fff}
+.c-btn{width:54px;height:54px;border-radius:50%;background:rgba(18,18,21,.85);border:1.5px solid rgba(255,255,255,.28);color:#fff;font-size:17px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.c-btn span{font-size:9px;margin-top:1px;color:#d4d4d8}
+.c-btn.on{background:rgba(255,255,255,.24);border-color:#fff;color:#fff}
 
-#toast{position:absolute;top:56px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.92);border:1px solid rgba(255,255,255,.24);padding:8px 16px;border-radius:99px;font-size:12px;font-weight:800;display:none;white-space:nowrap}
+#toast{position:absolute;top:56px;left:50%;transform:translateX(-50%);background:rgba(18,18,21,.94);border:1px solid rgba(255,255,255,.22);padding:8px 16px;border-radius:99px;font-size:12px;font-weight:800;display:none;white-space:nowrap}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 
 <div id="lobby">
-  <div class="title">GRAND VILLA 3D</div>
-  <div class="sub">3 Floors + 2 Underground • Full Daylight &amp; Interior Inspection</div>
+  <div class="title">GOTHIC VILLA 3D</div>
+  <div class="sub">v3.0 Sculpted Architecture • 3 Floors + 2 Underground</div>
   <div class="card">
     <div class="row">
       <input id="pName" maxlength="14" placeholder="Your Name" value="Abhay">
     </div>
-    <button id="btnSolo" class="btn btn-main" style="margin-bottom:10px">▶ ENTER VILLA (ALL LIGHTS ON)</button>
+    <button id="btnSolo" class="btn btn-main" style="margin-bottom:10px">▶ INSPECT VILLA (ALL LIGHTS ON)</button>
     <div class="row" style="margin-bottom:0">
       <input id="roomIn" maxlength="6" placeholder="Co-Op Room Code" style="text-transform:uppercase">
       <button id="btnJoin" class="btn btn-dark">JOIN ROOM</button>
     </div>
-    <div style="margin-top:12px;font-size:11px;color:#cbd5e1;line-height:1.45">
-      • <b>Ghost Disabled</b> • <b>All Lights ON</b><br>
-      • Walk freely through all rooms or tap top-right floor buttons to inspect <b>3F Terrace, 2F Rooms, 1F Hall, UG-1 20ft Pool &amp; UG-2 Vintage Garage</b>.
+    <div style="margin-top:12px;font-size:11px;color:#a1a1aa;line-height:1.45">
+      • <b>Gothic Arches, Pitched Roof, Dead Trees &amp; Ivy</b><br>
+      • Walk up the <b>Grand Stairs</b> or use top-right buttons to inspect <b>3F Terrace, 2F Rooms, 1F Hall, UG-1 Pool &amp; UG-2 Vintage Garage</b>.
     </div>
   </div>
 </div>
@@ -70,7 +67,7 @@ input{flex:1;background:#090d16;border:1px solid #334155;color:#fff;padding:10px
 <div id="hud">
   <div class="top-left">
     <div class="pill" id="floorLbl">📍 FIRST FLOOR — GRAND HALL &amp; COURTYARD</div>
-    <div class="pill" id="roomHud">☀️ Full Lights ON • Room: <span id="roomTag">SOLO</span> (<span id="pCount">1</span>P)</div>
+    <div class="pill" id="roomHud">☁️ Gothic Overcast • Lights ON • Room: <span id="roomTag">SOLO</span> (<span id="pCount">1</span>P)</div>
   </div>
 
   <div class="top-right" id="floorBtns">
@@ -88,7 +85,7 @@ input{flex:1;background:#090d16;border:1px solid #334155;color:#fff;padding:10px
   <div class="act-pad">
     <div class="act-row">
       <button class="c-btn" id="btnJump">⬆️<span>JUMP</span></button>
-      <button class="c-btn on" id="btnLight">☀️<span>TORCH</span></button>
+      <button class="c-btn on" id="btnLight">🔦<span>LIGHT</span></button>
     </div>
     <div class="act-row">
       <button class="c-btn" id="btnCrouch">🧎<span>CROUCH</span></button>
@@ -100,98 +97,107 @@ input{flex:1;background:#090d16;border:1px solid #334155;color:#fff;padding:10px
 <script type="module">
 import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 
-// --- HIGH-RES 512x512 PROCEDURAL PBR TEXTURES (ALBEDO + BUMP + ROUGHNESS) ---
-function createPBRSet(type, repeatX = 4, repeatY = 4) {
+// --- PROCEDURAL 512x512 GOTHIC PBR TEXTURE GENERATOR ---
+function createGothicPBR(type, rx = 4, ry = 4) {
   const cCol = document.createElement('canvas');
   const cBump = document.createElement('canvas');
   cCol.width = cCol.height = cBump.width = cBump.height = 512;
   const ctx = cCol.getContext('2d');
   const btx = cBump.getContext('2d');
 
-  if (type === 'stone') {
-    ctx.fillStyle = '#57534e'; ctx.fillRect(0, 0, 512, 512);
-    btx.fillStyle = '#909090'; btx.fillRect(0, 0, 512, 512);
-    // Detailed weathered stone blocks
-    for (let row = 0; row < 8; row++) {
-      const y = row * 64;
-      const off = (row % 2) * 64;
-      for (let col = -1; col < 5; col++) {
-        const x = col * 128 + off;
-        const shade = 74 + Math.floor(Math.random() * 26);
-        ctx.fillStyle = `rgb(${shade+4},${shade+2},${shade-2})`;
-        ctx.fillRect(x + 3, y + 3, 122, 58);
-        btx.fillStyle = `rgb(${150 + Math.floor(Math.random()*40)},150,150)`;
-        btx.fillRect(x + 3, y + 3, 122, 58);
-        // Mortar lines
-        ctx.strokeStyle = '#292524'; ctx.lineWidth = 4;
-        ctx.strokeRect(x + 1, y + 1, 126, 62);
-        btx.strokeStyle = '#202020'; btx.lineWidth = 5;
-        btx.strokeRect(x + 1, y + 1, 126, 62);
+  if (type === 'gothicStone') {
+    ctx.fillStyle = '#3f3f46'; ctx.fillRect(0, 0, 512, 512);
+    btx.fillStyle = '#808080'; btx.fillRect(0, 0, 512, 512);
+    for (let row = 0; row < 10; row++) {
+      const y = row * 51.2;
+      const off = (row % 2) * 51.2;
+      for (let col = -1; col < 6; col++) {
+        const x = col * 102.4 + off;
+        const v = 56 + Math.floor(Math.random() * 28);
+        ctx.fillStyle = `rgb(${v},${v},${v+2})`;
+        ctx.fillRect(x + 2, y + 2, 98, 47);
+        btx.fillStyle = `rgb(${135 + Math.floor(Math.random()*55)},135,135)`;
+        btx.fillRect(x + 2, y + 2, 98, 47);
+        ctx.strokeStyle = '#18181b'; ctx.lineWidth = 3;
+        ctx.strokeRect(x + 1, y + 1, 100, 49);
+        btx.strokeStyle = '#18181b'; btx.lineWidth = 4;
+        btx.strokeRect(x + 1, y + 1, 100, 49);
       }
     }
-    // Fine grain & moss speckles
-    for (let i = 0; i < 6500; i++) {
+    // Weathering streaks & dark moss
+    for (let i = 0; i < 8000; i++) {
       const px = Math.random() * 512, py = Math.random() * 512;
-      ctx.fillStyle = Math.random() > 0.85 ? 'rgba(63,98,18,0.16)' : 'rgba(255,255,255,0.04)';
-      ctx.fillRect(px, py, 3, 3);
-      btx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
-      btx.fillRect(px, py, 2, 2);
+      ctx.fillStyle = Math.random() > 0.88 ? 'rgba(38,54,28,0.22)' : 'rgba(0,0,0,0.14)';
+      ctx.fillRect(px, py, 2, 6);
+      btx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.12)';
+      btx.fillRect(px, py, 2, 3);
+    }
+  } else if (type === 'wetCobble') {
+    ctx.fillStyle = '#27272a'; ctx.fillRect(0, 0, 512, 512);
+    btx.fillStyle = '#707070'; btx.fillRect(0, 0, 512, 512);
+    for (let y = 0; y < 512; y += 32) {
+      const off = ((y / 32) % 2) * 24;
+      for (let x = -24; x < 512; x += 48) {
+        const s = 38 + Math.floor(Math.random() * 22);
+        ctx.fillStyle = `rgb(${s},${s+1},${s+4})`;
+        ctx.beginPath();
+        ctx.roundRect(x + off + 2, y + 2, 44, 28, 6);
+        ctx.fill();
+        btx.fillStyle = `rgb(${150 + Math.floor(Math.random()*50)},150,150)`;
+        btx.beginPath();
+        btx.roundRect(x + off + 2, y + 2, 44, 28, 6);
+        btx.fill();
+      }
+    }
+    for (let i = 0; i < 4000; i++) {
+      ctx.fillStyle = 'rgba(255,255,255,0.03)';
+      ctx.fillRect(Math.random() * 512, Math.random() * 512, 14, 2);
+    }
+  } else if (type === 'slateRoof') {
+    ctx.fillStyle = '#18181b'; ctx.fillRect(0, 0, 512, 512);
+    btx.fillStyle = '#808080'; btx.fillRect(0, 0, 512, 512);
+    for (let y = 0; y < 512; y += 24) {
+      const off = ((y / 24) % 2) * 16;
+      for (let x = -16; x < 512; x += 32) {
+        const s = 26 + Math.floor(Math.random() * 14);
+        ctx.fillStyle = `rgb(${s},${s+2},${s+6})`;
+        ctx.fillRect(x + off + 1, y + 1, 30, 22);
+        btx.fillStyle = `rgb(${120 + (y % 48)},120,120)`;
+        btx.fillRect(x + off + 1, y + 1, 30, 22);
+      }
     }
   } else if (type === 'marble') {
-    ctx.fillStyle = '#e7e5e4'; ctx.fillRect(0, 0, 512, 512);
+    ctx.fillStyle = '#d4d4d8'; ctx.fillRect(0, 0, 512, 512);
     btx.fillStyle = '#dcdcdc'; btx.fillRect(0, 0, 512, 512);
     for (let y = 0; y < 512; y += 128) {
       for (let x = 0; x < 512; x += 128) {
         const dark = ((x + y) / 128) % 2 === 1;
-        ctx.fillStyle = dark ? '#334155' : '#f1f5f9';
+        ctx.fillStyle = dark ? '#27272a' : '#e4e4e7';
         ctx.fillRect(x + 2, y + 2, 124, 124);
-        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+        ctx.strokeStyle = '#71717a'; ctx.lineWidth = 2;
         ctx.strokeRect(x, y, 128, 128);
-        btx.strokeStyle = '#707070'; btx.lineWidth = 3;
-        btx.strokeRect(x, y, 128, 128);
       }
-    }
-    // Subtle marble veins
-    ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 1.5;
-    for (let v = 0; v < 24; v++) {
-      ctx.beginPath();
-      ctx.moveTo(Math.random() * 512, Math.random() * 512);
-      ctx.bezierCurveTo(Math.random()*512, Math.random()*512, Math.random()*512, Math.random()*512, Math.random()*512, Math.random()*512);
-      ctx.stroke();
     }
   } else if (type === 'wood') {
-    ctx.fillStyle = '#78350f'; ctx.fillRect(0, 0, 512, 512);
-    btx.fillStyle = '#888888'; btx.fillRect(0, 0, 512, 512);
+    ctx.fillStyle = '#451a03'; ctx.fillRect(0, 0, 512, 512);
+    btx.fillStyle = '#808080'; btx.fillRect(0, 0, 512, 512);
     for (let y = 0; y < 512; y += 32) {
-      const tone = 92 + Math.floor(Math.random() * 24);
-      ctx.fillStyle = `rgb(${tone+25},${Math.floor(tone*0.58)},${Math.floor(tone*0.26)})`;
+      const t = 58 + Math.floor(Math.random() * 20);
+      ctx.fillStyle = `rgb(${t+22},${Math.floor(t*0.52)},${Math.floor(t*0.24)})`;
       ctx.fillRect(0, y + 1, 512, 30);
-      ctx.fillStyle = '#451a03'; ctx.fillRect(0, y, 512, 2);
-      btx.fillStyle = '#303030'; btx.fillRect(0, y, 512, 2);
-    }
-    for (let i = 0; i < 2400; i++) {
-      ctx.fillStyle = 'rgba(0,0,0,0.07)';
-      ctx.fillRect(Math.random() * 512, Math.random() * 512, 28, 1);
+      ctx.fillStyle = '#1c0a00'; ctx.fillRect(0, y, 512, 2);
+      btx.fillStyle = '#252525'; btx.fillRect(0, y, 512, 2);
     }
   } else if (type === 'pool') {
-    ctx.fillStyle = '#0ea5e9'; ctx.fillRect(0, 0, 512, 512);
-    btx.fillStyle = '#a0a0a0'; btx.fillRect(0, 0, 512, 512);
+    ctx.fillStyle = '#115e59'; ctx.fillRect(0, 0, 512, 512);
+    btx.fillStyle = '#909090'; btx.fillRect(0, 0, 512, 512);
     for (let y = 0; y < 512; y += 32) {
       for (let x = 0; x < 512; x += 32) {
-        ctx.fillStyle = (x + y) % 64 === 0 ? '#0284c7' : '#38bdf8';
+        ctx.fillStyle = (x + y) % 64 === 0 ? '#0f766e' : '#134e4a';
         ctx.fillRect(x + 2, y + 2, 28, 28);
-        btx.strokeStyle = '#404040'; btx.lineWidth = 2;
+        btx.strokeStyle = '#303030'; btx.lineWidth = 2;
         btx.strokeRect(x, y, 32, 32);
       }
-    }
-  } else if (type === 'courtyard') {
-    ctx.fillStyle = '#365314'; ctx.fillRect(0, 0, 512, 512);
-    btx.fillStyle = '#808080'; btx.fillRect(0, 0, 512, 512);
-    for (let i = 0; i < 9000; i++) {
-      ctx.fillStyle = Math.random() > 0.5 ? '#3f6212' : '#4d7c0f';
-      ctx.fillRect(Math.random() * 512, Math.random() * 512, 4, 4);
-      btx.fillStyle = Math.random() > 0.5 ? '#a5a5a5' : '#656565';
-      btx.fillRect(Math.random() * 512, Math.random() * 512, 3, 3);
     }
   }
 
@@ -200,18 +206,19 @@ function createPBRSet(type, repeatX = 4, repeatY = 4) {
   map.colorSpace = THREE.SRGBColorSpace;
   [map, bumpMap].forEach(t => {
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(repeatX, repeatY);
+    t.repeat.set(rx, ry);
   });
   return { map, bumpMap };
 }
 
-const stonePBR = createPBRSet('stone', 5, 3);
-const marblePBR = createPBRSet('marble', 6, 6);
-const woodPBR = createPBRSet('wood', 4, 4);
-const poolPBR = createPBRSet('pool', 6, 4);
-const yardPBR = createPBRSet('courtyard', 12, 12);
+const stonePBR = createGothicPBR('gothicStone', 5, 3);
+const cobblePBR = createGothicPBR('wetCobble', 14, 14);
+const roofPBR = createGothicPBR('slateRoof', 8, 5);
+const marblePBR = createGothicPBR('marble', 6, 6);
+const woodPBR = createGothicPBR('wood', 4, 4);
+const poolPBR = createGothicPBR('pool', 6, 4);
 
-// --- RENDERER & BRIGHT ARCHITECTURAL SCENE ---
+// --- RENDERER & MOODY OVERCAST SKY ENVIRONMENT (MATCHING YOUR IMAGE) ---
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -219,73 +226,97 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.2;
+renderer.toneMappingExposure = 1.25;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x93c5fd); // Crisp daylight sky blue
-scene.fog = new THREE.FogExp2(0xbfdbfe, 0.0045); // Very light distant horizon haze
+scene.background = new THREE.Color(0x52525b); // Moody storm-grey overcast sky like your concept art
+scene.fog = new THREE.FogExp2(0x52525b, 0.011); // Crisp visibility across entire mansion
 
-const camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.15, 160);
+// Build Procedural Overcast Sky Environment Map for realistic metal & wet stone reflections
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envScene = new THREE.Scene();
+const envSky = new THREE.Mesh(
+  new THREE.SphereGeometry(40, 24, 16),
+  new THREE.MeshBasicMaterial({ color: 0x71717a, side: THREE.BackSide })
+);
+const envGround = new THREE.Mesh(
+  new THREE.PlaneGeometry(80, 80),
+  new THREE.MeshBasicMaterial({ color: 0x27272a })
+);
+envGround.rotation.x = -Math.PI / 2;
+envGround.position.y = -4;
+envScene.add(envSky, envGround);
+scene.environment = pmrem.fromScene(envScene).texture;
+
+const camera = new THREE.PerspectiveCamera(66, window.innerWidth / window.innerHeight, 0.15, 160);
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-// FULL DAYLIGHT + INTERIOR CHANDELIER LIGHTING (ALL LIGHTS ON!)
-const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x78716c, 1.35);
+// Overcast Daylight + Directional Cloud Break Light (All Lights ON, Zero Darkness!)
+const hemiLight = new THREE.HemisphereLight(0xe4e4e7, 0x3f3f46, 1.35);
 scene.add(hemiLight);
 
-const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.85);
-sunLight.position.set(24, 46, 28);
-sunLight.castShadow = true;
-sunLight.shadow.mapSize.set(1024, 1024);
-sunLight.shadow.camera.near = 5;
-sunLight.shadow.camera.far = 110;
-const dCam = 32;
-sunLight.shadow.camera.left = -dCam;
-sunLight.shadow.camera.right = dCam;
-sunLight.shadow.camera.top = dCam;
-sunLight.shadow.camera.bottom = -dCam;
-scene.add(sunLight);
+const overcastSun = new THREE.DirectionalLight(0xf4f4f5, 1.65);
+overcastSun.position.set(22, 48, 30);
+overcastSun.castShadow = true;
+overcastSun.shadow.mapSize.set(1024, 1024);
+overcastSun.shadow.camera.near = 5;
+overcastSun.shadow.camera.far = 110;
+overcastSun.shadow.camera.left = -32;
+overcastSun.shadow.camera.right = 32;
+overcastSun.shadow.camera.top = 32;
+overcastSun.shadow.camera.bottom = -32;
+scene.add(overcastSun);
 
-// Extra Torch Light (optional boost)
-const torchLight = new THREE.SpotLight(0xffffff, 1.8, 30, Math.PI / 4.5, 0.5, 1.0);
+const torchLight = new THREE.SpotLight(0xffffff, 1.5, 28, Math.PI / 4.5, 0.5, 1.0);
 const torchTarget = new THREE.Object3D();
 scene.add(torchLight, torchTarget);
 torchLight.target = torchTarget;
 
-function addRoomLight(x, y, z, color = 0xffedd5, intensity = 2.4, dist = 18) {
-  const pl = new THREE.PointLight(color, intensity, dist, 1.4);
+// --- STRICT FLOOR-ISOLATED LIGHTS (Prevents UG-1 Pool Blue Light Bleed into UG-2 Garage!) ---
+const floorLights = { '1': [], '2': [], '3': [], '-1': [], '-2': [] };
+function addFloorLight(fl, x, y, z, color = 0xffedd5, intensity = 2.6, dist = 19) {
+  const pl = new THREE.PointLight(color, intensity, dist, 1.35);
   pl.position.set(x, y, z);
   scene.add(pl);
-  // Visible warm chandelier/lamp bulb globe
-  const bulb = new THREE.Mesh(
-    new THREE.SphereGeometry(0.18, 10, 10),
-    new THREE.MeshBasicMaterial({ color })
-  );
-  bulb.position.set(x, y + 0.15, z);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10), new THREE.MeshBasicMaterial({ color }));
+  bulb.position.set(x, y + 0.12, z);
   scene.add(bulb);
+  if (floorLights[fl]) floorLights[fl].push({ pl, intensity });
   return pl;
 }
 
-// --- PBR MATERIALS ---
-const matStone = new THREE.MeshStandardMaterial({ map: stonePBR.map, bumpMap: stonePBR.bumpMap, bumpScale: 0.04, roughness: 0.78, metalness: 0.08 });
-const matTrim = new THREE.MeshStandardMaterial({ color: 0xd6d3d1, roughness: 0.6, metalness: 0.12 });
-const matMarble = new THREE.MeshStandardMaterial({ map: marblePBR.map, bumpMap: marblePBR.bumpMap, bumpScale: 0.015, roughness: 0.25, metalness: 0.18 });
+function updateActiveFloorLights(activeFl) {
+  Object.keys(floorLights).forEach(fl => {
+    const on = (fl === activeFl) || (activeFl === '1' && fl === '3');
+    floorLights[fl].forEach(item => {
+      item.pl.intensity = on ? item.intensity : 0;
+    });
+  });
+}
+
+// --- MATERIALS ---
+const matStone = new THREE.MeshStandardMaterial({ map: stonePBR.map, bumpMap: stonePBR.bumpMap, bumpScale: 0.05, roughness: 0.72, metalness: 0.12 });
+const matCarved = new THREE.MeshStandardMaterial({ color: 0x71717a, bumpMap: stonePBR.bumpMap, bumpScale: 0.03, roughness: 0.62, metalness: 0.15 });
+const matCobble = new THREE.MeshStandardMaterial({ map: cobblePBR.map, bumpMap: cobblePBR.bumpMap, bumpScale: 0.04, roughness: 0.36, metalness: 0.28 }); // Wet reflective stone!
+const matRoof = new THREE.MeshStandardMaterial({ map: roofPBR.map, bumpMap: roofPBR.bumpMap, bumpScale: 0.04, roughness: 0.65, metalness: 0.15 });
+const matMarble = new THREE.MeshStandardMaterial({ map: marblePBR.map, bumpMap: marblePBR.bumpMap, bumpScale: 0.015, roughness: 0.25, metalness: 0.2 });
 const matWood = new THREE.MeshStandardMaterial({ map: woodPBR.map, bumpMap: woodPBR.bumpMap, bumpScale: 0.03, roughness: 0.55, metalness: 0.1 });
-const matYard = new THREE.MeshStandardMaterial({ map: yardPBR.map, bumpMap: yardPBR.bumpMap, bumpScale: 0.05, roughness: 0.9 });
-const matPath = new THREE.MeshStandardMaterial({ color: 0x9ca3af, bumpMap: stonePBR.bumpMap, bumpScale: 0.03, roughness: 0.72 });
-const matPoolTile = new THREE.MeshStandardMaterial({ map: poolPBR.map, bumpMap: poolPBR.bumpMap, bumpScale: 0.02, roughness: 0.22, metalness: 0.15 });
-const matWater = new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.08, metalness: 0.35, transparent: true, opacity: 0.76 });
-const matCarpet = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.88 });
-const matFabric = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.85 });
-const matGold = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.28, metalness: 0.85 });
-const matGlass = new THREE.MeshStandardMaterial({ color: 0xbae6fd, roughness: 0.1, metalness: 0.2, transparent: true, opacity: 0.45 });
+const matPoolTile = new THREE.MeshStandardMaterial({ map: poolPBR.map, bumpMap: poolPBR.bumpMap, bumpScale: 0.02, roughness: 0.25, metalness: 0.15 });
+const matWater = new THREE.MeshStandardMaterial({ color: 0x115e59, roughness: 0.08, metalness: 0.55, transparent: true, opacity: 0.84 });
+const matCarpet = new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.88 });
+const matFabric = new THREE.MeshStandardMaterial({ color: 0xe4e4e7, roughness: 0.85 });
+const matChrome = new THREE.MeshStandardMaterial({ color: 0xe4e4e7, roughness: 0.18, metalness: 0.92 });
+const matDarkWindow = new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.12, metalness: 0.75 });
+const matVine = new THREE.MeshStandardMaterial({ color: 0x26381c, roughness: 0.9 });
+const matDeadWood = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.95 });
 
 const FLOOR_Y = { '-2': -8, '-1': -4, '1': 0, '2': 4.2, '3': 8.4 };
 const FLOOR_NAMES = {
-  '-2': '📍 UG-2 — VINTAGE CAR GARAGE (2 CARS)',
+  '-2': '📍 UG-2 — VINTAGE CAR GARAGE (2 CLASSIC SEDANS)',
   '-1': '📍 UG-1 — SWIMMING POOL (20 FT DEEP)',
   '1': '📍 FIRST FLOOR — GRAND HALL, LIVING, DINING & KITCHEN',
   '2': '📍 SECOND FLOOR — LOBBY, BEDROOM, BATH, STUDY & BALCONY',
@@ -310,143 +341,301 @@ function addBox(w, h, d, x, y, z, mat, solid = true, crouchPass = false) {
   return m;
 }
 
-function addPillar(r, h, x, y, z, mat = matTrim) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.08, h, 16), mat);
-  m.position.set(x, y, z);
+// --- SCULPTED ARCHITECTURAL HELPERS ---
+function addClassicalColumn(r, h, x, y, z) {
+  const pts = [
+    new THREE.Vector2(r * 1.45, 0),
+    new THREE.Vector2(r * 1.45, h * 0.08),
+    new THREE.Vector2(r * 1.15, h * 0.12),
+    new THREE.Vector2(r * 1.02, h * 0.5),
+    new THREE.Vector2(r * 0.92, h * 0.88),
+    new THREE.Vector2(r * 1.35, h * 0.93),
+    new THREE.Vector2(r * 1.45, h)
+  ];
+  const geo = new THREE.LatheGeometry(pts, 18);
+  const m = new THREE.Mesh(geo, matCarved);
+  m.position.set(x, y - h / 2, z);
   m.castShadow = true;
   m.receiveShadow = true;
   scene.add(m);
   colliders.push({ minX: x - r - 0.25, maxX: x + r + 0.25, minZ: z - r - 0.25, maxZ: z + r + 0.25, yMin: y - h/2, yMax: y + h/2, crouchPass: false });
 }
 
-function addVintageCar(cx, baseY, cz, bodyColor) {
-  const carMat = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.22, metalness: 0.8 });
-  const tireMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.85 });
-  // Lower chassis + sculpted hood
-  addBox(2.4, 0.78, 5.2, cx, baseY + 0.65, cz, carMat, true);
-  // Cabin roof + glass windows
-  addBox(2.05, 0.75, 2.5, cx, baseY + 1.38, cz - 0.35, carMat, false);
-  addBox(2.08, 0.52, 2.2, cx, baseY + 1.36, cz - 0.35, matGlass, false);
-  // Chrome bumpers & front grille
-  addBox(2.5, 0.22, 0.25, cx, baseY + 0.45, cz + 2.65, matGold, false);
-  addBox(2.5, 0.22, 0.25, cx, baseY + 0.45, cz - 2.65, matGold, false);
-  addBox(1.1, 0.55, 0.12, cx, baseY + 0.72, cz + 2.62, matGold, false);
-  // Headlights
-  [-0.78, 0.78].forEach(ox => {
-    const hl = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10), new THREE.MeshBasicMaterial({ color: 0xfef9c3 }));
-    hl.position.set(cx + ox, baseY + 0.75, cz + 2.63);
-    scene.add(hl);
-  });
-  // 4 Wheels
-  [-1.22, 1.22].forEach(wx => {
-    [-1.65, 1.65].forEach(wz => {
-      const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.28, 16), tireMat);
-      wh.rotation.z = Math.PI / 2;
-      wh.position.set(cx + wx, baseY + 0.42, cz + wz);
-      scene.add(wh);
-    });
-  });
+function addGothicArchBay(w, h, depth, x, y, z, openPass = false) {
+  const sh = new THREE.Shape();
+  sh.moveTo(-w / 2, 0);
+  sh.lineTo(-w / 2, h);
+  sh.lineTo(w / 2, h);
+  sh.lineTo(w / 2, 0);
+  const archW = w * 0.34;
+  const springH = h * 0.62;
+  sh.lineTo(archW, 0);
+  sh.lineTo(archW, springH);
+  sh.absarc(0, springH, archW, 0, Math.PI, false);
+  sh.lineTo(-archW, 0);
+  sh.closePath();
+
+  const geo = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 2 });
+  const m = new THREE.Mesh(geo, matStone);
+  m.position.set(x, y, z - depth / 2);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  scene.add(m);
+
+  if (!openPass) {
+    // Recessed dark gothic window pane behind arch
+    const win = new THREE.Mesh(new THREE.BoxGeometry(archW * 1.95, h * 0.85, 0.08), matDarkWindow);
+    win.position.set(x, y + h * 0.45, z - 0.05);
+    scene.add(win);
+    colliders.push({ minX: x - w/2 - 0.3, maxX: x + w/2 + 0.3, minZ: z - 0.45, maxZ: z + 0.45, yMin: y, yMax: y + h, crouchPass: false });
+  }
 }
 
-// --- BUILD FULL REALISTIC 5-LEVEL VILLA ---
-function buildRealisticVilla() {
-  // 1. COURTYARD, STONE PAVEMENT, FOUNTAIN & ORNATE FRONT GATE
-  addBox(70, 0.4, 70, 0, -0.22, 6, matYard, false);
-  addBox(8.5, 0.08, 17, 0, 0.02, 18.5, matPath, false); // Stone walkway to entrance
-  // Courtyard Fountain
-  addPillar(2.4, 0.65, 0, 0.32, 17.5, matTrim);
-  const fWater = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 0.72, 24), matWater);
-  fWater.position.set(0, 0.36, 17.5);
+function addPitchedRoof(w, h, d, x, y, z) {
+  const sh = new THREE.Shape();
+  sh.moveTo(-w / 2, 0);
+  sh.lineTo(0, h);
+  sh.lineTo(w / 2, 0);
+  sh.closePath();
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 1 });
+  const m = new THREE.Mesh(geo, matRoof);
+  m.position.set(x, y, z - d / 2);
+  m.castShadow = true;
+  scene.add(m);
+}
+
+function addDeadGothicTree(tx, tz, scale = 1.0) {
+  const grp = new THREE.Group();
+  function branch(pts, rTop, rBot) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], p[1], p[2])));
+    const geo = new THREE.TubeGeometry(curve, 12, (rTop + rBot) * 0.5, 7, false);
+    const m = new THREE.Mesh(geo, matDeadWood);
+    m.castShadow = true;
+    grp.add(m);
+  }
+  branch([[0, 0, 0], [0.2, 2.2, -0.1], [-0.3, 4.6, 0.2], [0.1, 7.2, -0.2]], 0.14, 0.42);
+  branch([[-0.1, 3.4, 0.1], [-1.8, 5.2, 0.6], [-3.1, 6.8, 1.0]], 0.05, 0.18);
+  branch([[0.1, 4.2, -0.1], [1.9, 6.0, -0.5], [3.2, 7.6, -0.9]], 0.05, 0.17);
+  branch([[-0.2, 5.4, 0.1], [-1.1, 7.4, -1.2], [-1.8, 8.8, -1.8]], 0.04, 0.12);
+  branch([[0.0, 5.8, -0.1], [1.2, 7.8, 1.1], [1.9, 9.1, 1.6]], 0.04, 0.12);
+  grp.scale.setScalar(scale);
+  grp.position.set(tx, 0, tz);
+  scene.add(grp);
+}
+
+function addHangingVine(vx, vy, vz, len = 2.6) {
+  const curve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(vx, vy, vz),
+    new THREE.Vector3(vx + 0.15, vy - len * 0.5, vz + 0.12),
+    new THREE.Vector3(vx - 0.1, vy - len, vz + 0.08)
+  ]);
+  const vine = new THREE.Mesh(new THREE.TubeGeometry(curve, 8, 0.05, 5, false), matVine);
+  scene.add(vine);
+  for (let i = 0; i < 5; i++) {
+    const leaf = new THREE.Mesh(new THREE.DodecahedronGeometry(0.18, 0), matVine);
+    leaf.position.set(vx + (Math.random() - 0.5) * 0.3, vy - (i / 4) * len, vz + 0.1);
+    scene.add(leaf);
+  }
+}
+
+// --- SCULPTED 1930s CLASSIC VINTAGE SEDAN (Curved Fenders + Chrome Grille + Spoked Tires) ---
+function addSculptedVintageCar(cx, baseY, cz, bodyColor) {
+  const grp = new THREE.Group();
+  const bodyMat = new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.2, metalness: 0.85 });
+  const fenderMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.25, metalness: 0.8 });
+  const tireMat = new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.88 });
+  const glassMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.1, metalness: 0.8, transparent: true, opacity: 0.55 });
+
+  // Sculpted side-profile body extruded along X
+  const prof = new THREE.Shape();
+  prof.moveTo(-2.5, 0.42);
+  prof.lineTo(2.55, 0.42);  // Chassis floor
+  prof.lineTo(2.62, 0.95);  // Upright classic radiator nose
+  prof.quadraticCurveTo(2.55, 1.12, 1.15, 1.15); // Long sculpted hood
+  prof.lineTo(0.75, 1.72);  // Slanted windshield
+  prof.quadraticCurveTo(-0.3, 1.82, -1.55, 1.68); // Curved sedan roof
+  prof.quadraticCurveTo(-2.25, 1.45, -2.55, 0.85); // Classic fastback trunk
+  prof.closePath();
+
+  const bodyGeo = new THREE.ExtrudeGeometry(prof, { depth: 1.72, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.06, bevelSegments: 3 });
+  const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+  bodyMesh.rotation.y = -Math.PI / 2;
+  bodyMesh.position.set(0.86, 0, 0);
+  bodyMesh.castShadow = true;
+  grp.add(bodyMesh);
+
+  // Curved Wheel Fenders (Arches)
+  [-0.95, 0.95].forEach(fx => {
+    [-1.62, 1.62].forEach(fz => {
+      const fGeo = new THREE.TorusGeometry(0.52, 0.14, 8, 18, Math.PI);
+      const fender = new THREE.Mesh(fGeo, fenderMat);
+      fender.rotation.y = Math.PI / 2;
+      fender.position.set(fx, 0.44, fz);
+      grp.add(fender);
+    });
+  });
+
+  // Chrome Radiator Grille, Front & Rear Bumpers
+  const grille = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.58, 0.12), matChrome);
+  grille.position.set(0, 0.78, 2.63);
+  grp.add(grille);
+
+  [-2.62, 2.72].forEach(bz => {
+    const bmp = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 2.15, 10), matChrome);
+    bmp.rotation.z = Math.PI / 2;
+    bmp.position.set(0, 0.44, bz);
+    grp.add(bmp);
+  });
+
+  // Round Chrome Headlights + Glowing Lenses
+  [-0.66, 0.66].forEach(hx => {
+    const pod = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 12), matChrome);
+    pod.position.set(hx, 0.84, 2.58);
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(0.14, 12), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+    lens.position.set(hx, 0.84, 2.74);
+    grp.add(pod, lens);
+  });
+
+  // Windshield & Side Windows
+  const ws = new THREE.Mesh(new THREE.PlaneGeometry(1.56, 0.54), glassMat);
+  ws.position.set(0, 1.42, 0.96);
+  ws.rotation.x = -0.58;
+  grp.add(ws);
+
+  // 4 Classic Whitewall Tires + Chrome Hubcaps
+  [-0.98, 0.98].forEach(wx => {
+    [-1.62, 1.62].forEach(wz => {
+      const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.24, 20), tireMat);
+      tire.rotation.z = Math.PI / 2;
+      tire.position.set(wx, 0.42, wz);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.26, 16), matChrome);
+      hub.rotation.z = Math.PI / 2;
+      hub.position.set(wx, 0.42, wz);
+      grp.add(tire, hub);
+    });
+  });
+
+  grp.position.set(cx, baseY, cz);
+  scene.add(grp);
+  colliders.push({ minX: cx - 1.35, maxX: cx + 1.35, minZ: cz - 2.8, maxZ: cz + 2.8, yMin: baseY, yMax: baseY + 1.9, crouchPass: false });
+}
+
+// --- BUILD THE COMPLETE GOTHIC VILLA (MATCHING ALL 3 CONCEPT IMAGES) ---
+function buildGothicVilla() {
+  // 1. WET COBBLE COURTYARD, TIERED GOTHIC FOUNTAIN & DEAD TREES
+  addBox(80, 0.4, 80, 0, -0.22, 6, matCobble, false);
+  // Tiered Lathe Fountain in front courtyard (Z = 18.5)
+  const fPts = [
+    new THREE.Vector2(0, 0), new THREE.Vector2(2.6, 0), new THREE.Vector2(2.75, 0.55),
+    new THREE.Vector2(2.4, 0.65), new THREE.Vector2(2.2, 0.35), new THREE.Vector2(0.55, 0.35),
+    new THREE.Vector2(0.45, 1.45), new THREE.Vector2(1.3, 1.6), new THREE.Vector2(1.1, 1.75),
+    new THREE.Vector2(0.25, 1.75), new THREE.Vector2(0.18, 2.3), new THREE.Vector2(0, 2.35)
+  ];
+  const fountain = new THREE.Mesh(new THREE.LatheGeometry(fPts, 28), matCarved);
+  fountain.position.set(0, 0, 18.5);
+  fountain.castShadow = true;
+  scene.add(fountain);
+  const fWater = new THREE.Mesh(new THREE.CylinderGeometry(2.35, 2.35, 0.45, 24), matWater);
+  fWater.position.set(0, 0.3, 18.5);
   scene.add(fWater);
-  addPillar(0.45, 1.6, 0, 1.0, 17.5, matTrim);
-  // Front Boundary Wall & Pillars
-  for (let fx = -16; fx <= 16; fx += 4) {
-    if (Math.abs(fx) < 3.5) continue;
-    addBox(3.6, 1.6, 0.4, fx, 0.8, 26, matStone, true);
-    addBox(0.75, 2.3, 0.75, fx - 1.8, 1.15, 26, matTrim, true);
+
+  // Iron-Spike Stone Courtyard Fence & Gate Pillars
+  for (let fx = -18; fx <= 18; fx += 4.5) {
+    if (Math.abs(fx) < 4) continue;
+    addBox(4.0, 1.5, 0.45, fx, 0.75, 25.5, matStone, true);
+    addBox(0.85, 2.4, 0.85, fx - 2.0, 1.2, 25.5, matCarved, true);
+  }
+  addBox(1.1, 3.1, 1.1, -3.6, 1.55, 25.5, matCarved, true);
+  addBox(1.1, 3.1, 1.1, 3.6, 1.55, 25.5, matCarved, true);
+
+  // Dead Twisted Gothic Trees framing the Mansion (Left & Right like your concept image)
+  addDeadGothicTree(-18.5, 14.5, 1.25);
+  addDeadGothicTree(-21.0, 4.0, 1.35);
+  addDeadGothicTree(18.5, 14.5, 1.2);
+  addDeadGothicTree(21.5, 3.5, 1.3);
+
+  // 2. FIRST FLOOR (Y = 0) — GRAND ARCHED PORTICO, 9-STEP ENTRANCE & 2-FT SECRET DOOR
+  addBox(30, 0.2, 20, 0, 0.02, 0, matMarble, false);
+  // Left 1F Balcony
+  addBox(5.5, 0.2, 12, -17.5, 0.02, 0, matStone, false);
+  addBox(5.5, 1.0, 0.3, -17.5, 0.5, 6, matCarved, true);
+  addBox(5.5, 1.0, 0.3, -17.5, 0.5, -6, matCarved, true);
+  addBox(0.3, 1.0, 12, -20.1, 0.5, 0, matCarved, true);
+
+  // Arched Gothic Facade Bays across 1F Front (Z = 10)
+  [-12.5, -8.5, -4.8, 4.8].forEach(bx => addGothicArchBay(3.8, 4.0, 0.65, bx, 0, 10, false));
+  // Grand Arched Main Entrance (X = 0, openPass = true)
+  addGothicArchBay(5.6, 4.0, 0.75, 0, 0, 10, true);
+  // 2-FT SECRET CROUCH ENTRANCE on right side (X = 8.5..10.5, crouchPass = true!)
+  addBox(2.2, 4.0, 0.65, 7.6, 2.0, 10, matStone, true);
+  addBox(2.0, 2.75, 0.65, 9.7, 2.63, 10, matWood, true, true);
+  addGothicArchBay(4.2, 4.0, 0.65, 12.8, 0, 10, false);
+
+  // Front Portico Classical Columns & 9-Step Grand Entrance Staircase
+  [-2.8, -1.9, 1.9, 2.8].forEach(px => addClassicalColumn(0.34, 4.0, px, 2.0, 12.2));
+  addBox(6.6, 0.4, 2.6, 0, 4.0, 11.2, matCarved, false);
+  for (let st = 0; st < 6; st++) {
+    addBox(5.6 - st * 0.15, 0.14, 0.45, 0, 0.07 + st * 0.04, 13.4 - st * 0.42, matCarved, false);
   }
 
-  // 2. FIRST FLOOR (Y = 0) — GRAND HALL, LIVING ROOM, DINING, KITCHEN & 2-FT SECRET DOOR
-  addBox(30, 0.2, 20, 0, 0.02, 0, matMarble, false);
-  addBox(5.5, 0.2, 12, -17.5, 0.02, 0, matWood, false); // Left 1F Balcony
-  addBox(5.5, 1.0, 0.25, -17.5, 0.5, 6, matTrim, true);
-  addBox(5.5, 1.0, 0.25, -17.5, 0.5, -6, matTrim, true);
-  addBox(0.25, 1.0, 12, -20.1, 0.5, 0, matTrim, true);
+  // Hanging Ivy Vines on Front Facade
+  [-13.5, -9.2, -3.5, 3.5, 11.8, 14.2].forEach(vx => addHangingVine(vx, 4.1, 10.35, 2.8));
 
-  // Front Wall with Grand Main Entrance (X=-2.2..+2.2) & 2-FT Secret Entrance (X=8..10, crouchPass=true!)
-  addBox(12.8, 4.0, 0.6, -8.6, 2.0, 10, matStone, true);
-  addBox(4.4, 1.0, 0.6, 0, 3.5, 10, matStone, true);
-  addBox(5.8, 4.0, 0.6, 5.1, 2.0, 10, matStone, true);
-  addBox(2.0, 2.65, 0.6, 9.0, 2.68, 10, matWood, true, true); // 2-FT Secret Crouch Entrance!
-  addBox(5.0, 4.0, 0.6, 12.5, 2.0, 10, matStone, true);
-  // Front Porch Columns & Entrance Steps
-  [-2.6, 2.6].forEach(px => addPillar(0.38, 4.0, px, 2.0, 11.4, matTrim));
-  addBox(6.8, 0.35, 2.4, 0, 0.18, 11.2, matTrim, false);
-
-  // Outer Side & Rear Walls (with Balcony Doorway on Left Z=-2..+2)
+  // Side & Rear Walls
   addBox(0.6, 4.0, 8.0, -15, 2.0, -6.0, matStone, true);
   addBox(0.6, 4.0, 8.0, -15, 2.0, 6.0, matStone, true);
   addBox(0.6, 1.1, 4.0, -15, 3.45, 0, matStone, true);
   addBox(0.6, 4.0, 20, 15, 2.0, 0, matStone, true);
   addBox(30, 4.0, 0.6, 0, 2.0, -10, matStone, true);
 
-  // Interior Partition Walls WITH WIDE WALKABLE DOORWAYS
-  // Left wall (X = -6) separating Grand Hall & Living Room (doorway at Z = -2..+2)
+  // Interior Partition Walls with Open Doorways
   addBox(0.45, 4.0, 8.0, -6, 2.0, -6.0, matStone, true);
   addBox(0.45, 4.0, 8.0, -6, 2.0, 6.0, matStone, true);
   addBox(0.45, 1.1, 4.0, -6, 3.45, 0, matStone, true);
-  // Right wall (X = +6) separating Grand Hall from Dining (front) & Kitchen (rear)
   addBox(0.45, 4.0, 4.5, 6, 2.0, -7.75, matStone, true);
   addBox(0.45, 4.0, 5.0, 6, 2.0, 0, matStone, true);
   addBox(0.45, 4.0, 4.5, 6, 2.0, 7.75, matStone, true);
-  // Divider between Dining & Kitchen (Z = 0, doorway at X = 9..12)
   addBox(3.0, 4.0, 0.45, 7.5, 2.0, 0, matStone, true);
   addBox(3.0, 4.0, 0.45, 13.5, 2.0, 0, matStone, true);
 
-  // 1F Furniture & Details
-  addBox(3.2, 0.04, 16, 0, 0.13, 1, matCarpet, false); // Grand Hall Red Carpet
-  for (let s = 0; s < 8; s++) {
-    addBox(3.8, 0.45, 0.75, 0, 0.25 + s * 0.48, -4.5 - s * 0.55, matWood, false); // Grand Staircase
-    addBox(2.2, 0.45, 0.75, 12.5, 0.25 + s * 0.48, -10.8 - s * 0.45, matStone, false); // Rear 10ft Stairs
+  // 1F Interiors: Red Carpet, Walkable Grand Staircase, Living Room Fireplace & Sofa, Dining, Kitchen
+  addBox(3.4, 0.04, 17, 0, 0.13, 1.5, matCarpet, false);
+  for (let s = 0; s < 9; s++) {
+    addBox(4.0, 0.48, 0.72, 0, 0.24 + s * 0.46, -4.2 - s * 0.52, matWood, false);
+    addBox(2.2, 0.48, 0.72, 12.5, 0.24 + s * 0.46, -10.8 - s * 0.45, matStone, false);
   }
-  // Living Room Sofa, Coffee Table & Fireplace
-  addBox(1.2, 0.85, 4.6, -13.2, 0.5, 0, matCarpet, true);
-  addBox(2.6, 0.85, 1.1, -10.5, 0.5, -3.2, matCarpet, true);
-  addBox(1.4, 0.48, 2.4, -10.5, 0.34, 0, matWood, true);
-  addBox(2.4, 2.2, 0.9, -10.5, 1.1, -9.2, matStone, true); // Fireplace
-  // Dining Table & 6 Chairs
-  addBox(2.4, 0.15, 5.2, 10.5, 0.88, 5.2, matWood, true);
-  addBox(0.4, 0.8, 0.4, 10.5, 0.45, 3.2, matWood, false);
-  addBox(0.4, 0.8, 0.4, 10.5, 0.45, 7.2, matWood, false);
-  [-1.6, 1.6].forEach(ox => {
-    [3.6, 5.2, 6.8].forEach(cz => addBox(0.65, 0.95, 0.65, 10.5 + ox, 0.5, cz, matWood, false));
-  });
-  // Kitchen Counters
-  addBox(8.2, 0.95, 1.3, 10.5, 0.5, -8.8, matTrim, true);
-  addBox(1.3, 0.95, 6.5, 14.0, 0.5, -5.0, matTrim, true);
+  addBox(1.2, 0.85, 4.8, -13.2, 0.5, 0, matCarpet, true);
+  addBox(2.8, 0.85, 1.1, -10.5, 0.5, -3.4, matCarpet, true);
+  addBox(1.4, 0.48, 2.5, -10.5, 0.34, 0, matWood, true);
+  addBox(2.5, 2.4, 0.95, -10.5, 1.2, -9.2, matCarved, true);
+  addBox(2.4, 0.16, 5.2, 10.5, 0.88, 5.2, matWood, true);
+  [-1.6, 1.6].forEach(ox => [3.6, 5.2, 6.8].forEach(cz => addBox(0.65, 0.95, 0.65, 10.5 + ox, 0.5, cz, matWood, false)));
+  addBox(8.2, 0.95, 1.3, 10.5, 0.5, -8.8, matCarved, true);
+  addBox(1.3, 0.95, 6.5, 14.0, 0.5, -5.0, matCarved, true);
 
-  // 1F Lights
-  addRoomLight(0, 3.5, 2, 0xffedd5, 3.2, 22);
-  addRoomLight(-10.5, 3.5, 0, 0xfef3c7, 2.6, 18);
-  addRoomLight(10.5, 3.5, 5, 0xffedd5, 2.5, 16);
-  addRoomLight(10.5, 3.5, -5, 0xffffff, 2.5, 16);
+  addFloorLight('1', 0, 3.6, 2.5, 0xffedd5, 3.2, 22);
+  addFloorLight('1', -10.5, 3.6, 0, 0xfef3c7, 2.6, 18);
+  addFloorLight('1', 10.5, 3.6, 5, 0xffedd5, 2.4, 16);
+  addFloorLight('1', 10.5, 3.6, -5, 0xf4f4f5, 2.4, 16);
 
-  // 3. SECOND FLOOR (Y = 4.2) — LOBBY, BEDROOM, FULL WRAP-AROUND BALCONY, BATHROOM, STUDY
-  addBox(36, 0.35, 26, 0, 4.02, 0, matWood, false); // Full wrap-around balcony slab
+  // 3. SECOND FLOOR (Y = 4.2) — ARCHED WINDOWS, FULL WRAP-AROUND BALCONY, BEDROOM, BATH, STUDY
+  addBox(36, 0.35, 26, 0, 4.02, 0, matStone, false);
   addBox(30, 0.1, 20, 0, 4.21, 0, matMarble, false);
-  // 2F Outer Walls (No direct front entrance on 2F, open side doorway to wrap-around balcony!)
-  addBox(30, 4.0, 0.6, 0, 6.2, 10, matStone, true);
+  [-12.5, -8.5, -4.5, 0, 4.5, 8.5, 12.5].forEach(bx => addGothicArchBay(4.1, 4.0, 0.65, bx, 4.2, 10, false));
+  [-2.6, 2.6].forEach(px => addClassicalColumn(0.32, 4.0, px, 6.2, 12.0));
+  [-14, -7, 7, 14].forEach(vx => addHangingVine(vx, 8.3, 10.35, 2.6));
+
   addBox(0.6, 4.0, 8.0, -15, 6.2, -6.0, matStone, true);
   addBox(0.6, 4.0, 8.0, -15, 6.2, 6.0, matStone, true);
   addBox(0.6, 4.0, 20, 15, 6.2, 0, matStone, true);
   addBox(30, 4.0, 0.6, 0, 6.2, -10, matStone, true);
-  // Full Wrap-Around Balcony Railings
-  addBox(36, 1.05, 0.3, 0, 4.72, 12.8, matTrim, true);
-  addBox(36, 1.05, 0.3, 0, 4.72, -12.8, matTrim, true);
-  addBox(0.3, 1.05, 26, -17.8, 4.72, 0, matTrim, true);
-  addBox(0.3, 1.05, 26, 17.8, 4.72, 0, matTrim, true);
+  // Wrap-Around Balcony Railings
+  addBox(36, 1.05, 0.3, 0, 4.72, 12.8, matCarved, true);
+  addBox(36, 1.05, 0.3, 0, 4.72, -12.8, matCarved, true);
+  addBox(0.3, 1.05, 26, -17.8, 4.72, 0, matCarved, true);
+  addBox(0.3, 1.05, 26, 17.8, 4.72, 0, matCarved, true);
 
-  // 2F Interior Walls with Open Doorways
+  // 2F Interior Partitions & Furniture
   addBox(0.45, 4.0, 8.0, -6, 6.2, -6.0, matStone, true);
   addBox(0.45, 4.0, 8.0, -6, 6.2, 6.0, matStone, true);
   addBox(0.45, 4.0, 4.5, 6, 6.2, -7.75, matStone, true);
@@ -455,86 +644,83 @@ function buildRealisticVilla() {
   addBox(3.0, 4.0, 0.45, 7.5, 6.2, 0, matStone, true);
   addBox(3.0, 4.0, 0.45, 13.5, 6.2, 0, matStone, true);
 
-  // 2F Bedroom Furniture (King Bed + Wardrobe)
   addBox(3.2, 0.65, 3.8, -11.5, 4.55, -5.5, matWood, true);
   addBox(2.9, 0.35, 3.5, -11.5, 4.95, -5.5, matFabric, false);
   addBox(2.2, 2.8, 0.9, -8.2, 5.6, -9.1, matWood, true);
-  // 2F Bathroom (Bathtub + Vanity)
   addBox(1.6, 0.85, 3.2, 13.2, 4.65, -7.5, matFabric, true);
-  addBox(2.4, 0.95, 1.0, 9.0, 4.7, -9.0, matTrim, true);
-  // 2F Study Room (Desk + Bookshelves)
+  addBox(2.4, 0.95, 1.0, 9.0, 4.7, -9.0, matCarved, true);
   addBox(2.6, 0.88, 1.3, 10.5, 4.65, 5.5, matWood, true);
   addBox(0.6, 3.0, 6.0, 14.3, 5.7, 5.0, matWood, true);
 
-  addRoomLight(0, 7.7, 0, 0xffedd5, 3.0, 22);
-  addRoomLight(-10.5, 7.7, -2, 0xfef3c7, 2.5, 18);
-  addRoomLight(10.5, 7.7, 5, 0xffedd5, 2.4, 16);
-  addRoomLight(10.5, 7.7, -5, 0xffffff, 2.4, 16);
+  addFloorLight('2', 0, 7.7, 0, 0xffedd5, 3.0, 22);
+  addFloorLight('2', -10.5, 7.7, -2, 0xfef3c7, 2.5, 18);
+  addFloorLight('2', 10.5, 7.7, 5, 0xffedd5, 2.4, 16);
+  addFloorLight('2', 10.5, 7.7, -5, 0xf4f4f5, 2.4, 16);
 
-  // 4. THIRD FLOOR — TERRACE & PRAYER ROOM (Y = 8.4)
+  // 4. THIRD FLOOR — TERRACE, CENTRAL GOTHIC TOWER & PITCHED SLATE ROOFS (Y = 8.4)
   addBox(30, 0.35, 20, 0, 8.22, 0, matStone, false);
-  addBox(30, 1.15, 0.4, 0, 8.98, 9.8, matTrim, true);
-  addBox(30, 1.15, 0.4, 0, 8.98, -9.8, matTrim, true);
-  addBox(0.4, 1.15, 20, -14.8, 8.98, 0, matTrim, true);
-  addBox(0.4, 1.15, 20, 14.8, 8.98, 0, matTrim, true);
-  // Prayer Room (Right corner with wide doorway)
+  addBox(30, 1.15, 0.4, 0, 8.98, 9.8, matCarved, true);
+  addBox(30, 1.15, 0.4, 0, 8.98, -9.8, matCarved, true);
+  addBox(0.4, 1.15, 20, -14.8, 8.98, 0, matCarved, true);
+  addBox(0.4, 1.15, 20, 14.8, 8.98, 0, matCarved, true);
+
+  // Central Gothic Crown Tower & Side Pitched Roof Wings (Gives exact Mansion Silhouette from outside!)
+  addGothicArchBay(5.8, 3.6, 0.6, 0, 8.4, 9.6, false);
+  addPitchedRoof(7.2, 2.6, 6.5, 0, 12.0, 6.8);
+  addPitchedRoof(9.5, 2.2, 18.0, -10.2, 8.4, -0.5);
+  addPitchedRoof(9.5, 2.2, 18.0, 10.2, 8.4, -0.5);
+
+  // Prayer Room on 3F Terrace
   addBox(0.45, 3.8, 4.5, 7, 10.3, -7.5, matStone, true);
   addBox(0.45, 3.8, 2.0, 7, 10.3, -1.5, matStone, true);
   addBox(7.8, 3.8, 0.45, 10.9, 10.3, -0.5, matStone, true);
-  addBox(8.2, 0.3, 9.6, 10.9, 12.25, -5.1, matStone, false); // Prayer Room Roof
-  // Ornate Prayer Shrine Altar
+  addBox(8.2, 0.3, 9.6, 10.9, 12.25, -5.1, matRoof, false);
   addBox(2.4, 1.2, 1.3, 11.2, 9.0, -8.6, matWood, true);
-  addBox(1.4, 1.6, 0.5, 11.2, 10.3, -9.0, matGold, false);
-  addRoomLight(11.2, 11.4, -5.5, 0xfde047, 2.8, 16);
+  addFloorLight('3', 11.2, 11.4, -5.5, 0xfde047, 2.8, 16);
 
-  // 5. UNDERGROUND - 1: 20 FT DEEP SWIMMING POOL (Y = -4.0, sunken basin to -6.4)
-  // Surrounding walkable deck around the pool
+  // 5. UNDERGROUND - 1: 20 FT DEEP SWIMMING POOL (Y = -4.0)
   addBox(30, 0.35, 5.5, 0, -4.15, 7.25, matMarble, false);
   addBox(30, 0.35, 5.5, 0, -4.15, -7.25, matMarble, false);
   addBox(6.5, 0.35, 9.0, -11.75, -4.15, 0, matMarble, false);
   addBox(6.5, 0.35, 9.0, 11.75, -4.15, 0, matMarble, false);
-  // Deep Sunken Pool Walls & Floor (20ft depth visual!)
   addBox(17, 0.3, 9, 0, -6.35, 0, matPoolTile, false);
   addBox(17, 2.4, 0.35, 0, -5.2, 4.5, matPoolTile, true);
   addBox(17, 2.4, 0.35, 0, -5.2, -4.5, matPoolTile, true);
   addBox(0.35, 2.4, 9, -8.5, -5.2, 0, matPoolTile, true);
   addBox(0.35, 2.4, 9, 8.5, -5.2, 0, matPoolTile, true);
-  // Shimmering Pool Water Surface
   addBox(16.6, 0.15, 8.6, 0, -4.22, 0, matWater, false);
-  // Pool Outer Walls & Columns
   addBox(30, 3.8, 0.6, 0, -2.1, 10, matStone, true);
   addBox(30, 3.8, 0.6, 0, -2.1, -10, matStone, true);
   addBox(0.6, 3.8, 20, -15, -2.1, 0, matStone, true);
   addBox(0.6, 3.8, 20, 15, -2.1, 0, matStone, true);
-  [-10, 10].forEach(px => [-6, 6].forEach(pz => addPillar(0.4, 3.8, px, -2.1, pz, matTrim)));
-  addRoomLight(0, -0.6, 0, 0x7dd3fc, 3.4, 24);
-  addRoomLight(-11, -0.8, 0, 0xffedd5, 2.2, 16);
-  addRoomLight(11, -0.8, 0, 0xffedd5, 2.2, 16);
+  [-10, 10].forEach(px => [-6, 6].forEach(pz => addClassicalColumn(0.36, 3.8, px, -2.1, pz)));
+  addFloorLight('-1', 0, -0.6, 0, 0x99f6e4, 3.0, 22);
+  addFloorLight('-1', -11, -0.8, 0, 0xffedd5, 2.2, 16);
+  addFloorLight('-1', 11, -0.8, 0, 0xffedd5, 2.2, 16);
 
-  // 6. UNDERGROUND - 2: CAR GARAGE WITH 2 VINTAGE CARS (Y = -8.0)
-  addBox(30, 0.35, 20, 0, -8.15, 0, matPath, false);
+  // 6. UNDERGROUND - 2: STONE CAR GARAGE WITH 2 SCULPTED 1930s VINTAGE CARS (Y = -8.0)
+  addBox(30, 0.35, 20, 0, -8.15, 0, matCobble, false);
   addBox(30, 3.8, 0.6, 0, -6.1, 10, matStone, true);
   addBox(30, 3.8, 0.6, 0, -6.1, -10, matStone, true);
   addBox(0.6, 3.8, 20, -15, -6.1, 0, matStone, true);
   addBox(0.6, 3.8, 20, 15, -6.1, 0, matStone, true);
-  // Garage Support Pillars
-  [0, -9, 9].forEach(px => addBox(1.1, 3.8, 1.1, px, -6.1, 0, matStone, true));
-  // 2 Detailed Vintage Classic Cars
-  addVintageCar(-4.8, -8.0, -0.5, 0x1e293b); // Midnight Navy Classic Sedan
-  addVintageCar(4.8, -8.0, -0.5, 0x7f1d1d);  // Royal Burgundy Classic Sedan
-  addRoomLight(-5, -4.6, 2, 0xffffff, 3.0, 20);
-  addRoomLight(5, -4.6, 2, 0xffffff, 3.0, 20);
+  [0, -9.5, 9.5].forEach(px => addBox(1.2, 3.8, 1.2, px, -6.1, 0, matCarved, true));
+  addSculptedVintageCar(-4.8, -8.0, -0.5, 0x27272a); // Charcoal Classic 1930s Sedan
+  addSculptedVintageCar(4.8, -8.0, -0.5, 0x3f2e21);  // Espresso Bronze Classic 1930s Sedan
+  addFloorLight('-2', -4.8, -4.5, 2.2, 0xfef3c7, 3.2, 19);
+  addFloorLight('-2', 4.8, -4.5, 2.2, 0xfef3c7, 3.2, 19);
 }
-buildRealisticVilla();
+buildGothicVilla();
+updateActiveFloorLights('1');
 
 // --- PLAYER & CONTROLS ---
 const player = {
   id: 'p_' + Math.random().toString(36).slice(2, 8),
   name: 'Abhay',
   floor: '1',
-  x: 0, y: 1.75, z: 21,
+  x: 0, y: 1.75, z: 23.5,
   vy: 0,
-  yaw: 0, pitch: -0.04,
+  yaw: 0, pitch: 0.04,
   crouch: false,
   sprint: false,
   torchOn: true
@@ -583,8 +769,9 @@ function switchFloor(fl) {
   player.y = baseY + (player.crouch ? 0.95 : 1.75);
   player.vy = 0;
   player.x = 0;
-  player.z = (fl === '1') ? 14 : 6.8;
+  player.z = (fl === '1') ? 22 : 7.0;
   player.yaw = 0;
+  updateActiveFloorLights(player.floor);
   document.getElementById('floorLbl').textContent = FLOOR_NAMES[player.floor];
   document.querySelectorAll('#floorBtns .fl-btn').forEach(b => {
     b.classList.toggle('act', b.dataset.fl === player.floor);
@@ -598,14 +785,14 @@ document.querySelectorAll('#floorBtns .fl-btn').forEach(b => {
 
 document.getElementById('btnLight').onclick = function() {
   player.torchOn = !player.torchOn;
-  torchLight.intensity = player.torchOn ? 1.8 : 0;
+  torchLight.intensity = player.torchOn ? 1.5 : 0;
   this.classList.toggle('on', player.torchOn);
 };
 
 document.getElementById('btnCrouch').onclick = function() {
   player.crouch = !player.crouch;
   this.classList.toggle('on', player.crouch);
-  showToast(player.crouch ? '🧎 Crouched (Can pass 2ft Secret Door)' : '🧍 Standing');
+  showToast(player.crouch ? '🧎 Crouched (Can enter 2ft Secret Door)' : '🧍 Standing');
 };
 
 document.getElementById('btnJump').onclick = () => {
@@ -623,7 +810,7 @@ const remotePlayers = {};
 
 function makeRemoteAvatar() {
   const g = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 1.0, 4, 8), new THREE.MeshStandardMaterial({ color: 0x38bdf8 }));
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 1.0, 4, 8), new THREE.MeshStandardMaterial({ color: 0xe4e4e7 }));
   body.position.y = 0.9;
   g.add(body);
   scene.add(g);
@@ -671,7 +858,7 @@ function startGame(code) {
 document.getElementById('btnSolo').onclick = () => {
   const rnd = Math.random().toString(36).substring(2, 6).toUpperCase();
   startGame(rnd);
-  showToast('☀️ All Lights ON • Room: ' + rnd);
+  showToast('☁️ Gothic Villa v3.0 • Room: ' + rnd);
 };
 document.getElementById('btnJoin').onclick = () => {
   const c = (document.getElementById('roomIn').value || '').trim().toUpperCase();
@@ -706,6 +893,15 @@ function animate(now) {
     const mz = (fwdZ * (-joyY) + rightZ * joyX) * spd * dt;
     if (canMove(player.x + mx, player.z)) player.x += mx;
     if (canMove(player.x, player.z + mz)) player.z += mz;
+
+    // Walkable Grand Hall Stairs auto-climb between 1F <-> 2F <-> 3F
+    if (player.floor === '1' && Math.abs(player.x) < 2.0 && player.z < -7.5) {
+      switchFloor('2');
+      player.z = 5.5;
+    } else if (player.floor === '2' && Math.abs(player.x) < 2.0 && player.z < -7.5) {
+      switchFloor('3');
+      player.z = 5.5;
+    }
 
     const standY = (FLOOR_Y[player.floor] || 0) + (player.crouch ? 0.95 : 1.75);
     if (player.y > standY || player.vy > 0) {
